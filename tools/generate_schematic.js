@@ -541,7 +541,7 @@ function buildEasyEDAJson(components) {
   // Section frames & titles
   for (const sec of SECTIONS) {
     shapes.push(`R~${sec.x}~${sec.y}~0~0~${sec.w}~${sec.h}~#446688~1~1~none~${nextId()}~0~`);
-    shapes.push(`T~L~${sec.x + 12}~${sec.y + 22}~0~#1E3A8A~none~Times New Roman~11pt~bold~~~0~start~${sec.title}~1~none~${nextId()}~0~`);
+    shapes.push(`T~L~${sec.x + 12}~${sec.y + 22}~0~#1E3A8A~Times New Roman~11pt~bold~~~comment~${sec.title}~1~start~${nextId()}~0`);
   }
 
   for (const comp of components) {
@@ -552,9 +552,9 @@ function buildEasyEDAJson(components) {
     // Component body rectangle
     subShapes.push(`R~${comp.x}~${comp.y}~0~0~${comp.w}~${comp.h}~#880000~1~0~none~${nextId()}~0~`);
 
-    // Designator & value text
-    subShapes.push(`T~P~${comp.x}~${comp.y - 6}~0~#000080~none~Times New Roman~8pt~bold~~~0~start~${comp.des}~1~none~${nextId()}~0~`);
-    subShapes.push(`T~N~${comp.x}~${comp.y + comp.h + 13}~0~#000000~none~Times New Roman~7pt~~~~0~start~${comp.val}~1~none~${nextId()}~0~`);
+    // Designator & value text (index 12 = text)
+    subShapes.push(`T~P~${comp.x}~${comp.y - 6}~0~#000080~Times New Roman~8pt~bold~~~comment~${comp.des}~1~start~${nextId()}~0`);
+    subShapes.push(`T~N~${comp.x}~${comp.y + comp.h + 13}~0~#000000~Times New Roman~7pt~~~~comment~${comp.val}~1~start~${nextId()}~0`);
 
     // Pins
     for (const p of comp.pins) {
@@ -621,11 +621,13 @@ function buildEasyEDAJson(components) {
     }
 
     const cPara = [
-      `package\`${comp.pkg}\``,
-      `Supplier\`LCSC\``,
-      `Supplier Part\`${comp.lcsc}\``,
-      `Manufacturer Part\`${comp.mfg}\``,
-    ].join('');
+      'package', comp.pkg,
+      'pre', comp.des.replace(/\d+$/, '?'),
+      'name', comp.val,
+      'Supplier', 'LCSC',
+      'Supplier Part', comp.lcsc,
+      'Manufacturer Part', comp.mfg,
+    ].join('`');
 
     const libStr = `LIB~${cx}~${cy}~${cPara}~0~0~${nextId()}~~0~~0#@$${subShapes.join('#@$')}`;
     shapes.push(libStr);
@@ -809,10 +811,29 @@ function main() {
   const easyedaObj = buildEasyEDAJson(components);
   const easyedaJson = JSON.stringify(easyedaObj, null, 2);
 
-  // Verify JSON parses cleanly
+  // Verify JSON parses cleanly and all EasyEDA T~P~ prefixes at index 12 are unique
   const parsed = JSON.parse(easyedaJson);
   if (parsed.head.docType !== '1' || !Array.isArray(parsed.shape) || parsed.shape.length === 0) {
     throw new Error('EasyEDA JSON sanity check failed');
+  }
+
+  const seenPrefixes = new Set();
+  for (const s of parsed.shape) {
+    if (!s.startsWith('LIB~')) continue;
+    const tp = s.split('#@$').find((part) => part.startsWith('T~P~'));
+    if (!tp) throw new Error('EasyEDA LIB missing T~P~ prefix');
+    const fields = tp.split('~');
+    const prefix = fields[12];
+    if (!prefix || prefix === '0') {
+      throw new Error(`Invalid EasyEDA T~P~ prefix at index 12: "${prefix}"`);
+    }
+    if (seenPrefixes.has(prefix)) {
+      throw new Error(`Duplicate EasyEDA T~P~ prefix: "${prefix}"`);
+    }
+    seenPrefixes.add(prefix);
+  }
+  if (seenPrefixes.size !== components.length) {
+    throw new Error(`Prefix count mismatch: ${seenPrefixes.size} vs ${components.length}`);
   }
 
   const svg = buildSVG(components);
@@ -826,13 +847,15 @@ function main() {
   fs.writeFileSync(bomPath, bom.csv, 'utf8');
   fs.writeFileSync(svgPath, svg, 'utf8');
 
+  const prefixSample = Array.from(seenPrefixes).slice(0, 6).join(', ');
   console.log('=== ERC & BUILD SUMMARY ===');
-  console.log(`Components : ${erc.components}`);
-  console.log(`Total Pins : ${erc.totalPins}`);
-  console.log(`Unique Nets: ${erc.netCount}`);
-  console.log(`Shapes     : ${parsed.shape.length}`);
-  console.log(`BOM Lines  : ${bom.rows.length}`);
-  console.log('ERC Status : PASS (0 errors)');
+  console.log(`Components      : ${erc.components}`);
+  console.log(`Total Pins      : ${erc.totalPins}`);
+  console.log(`Unique Nets     : ${erc.netCount}`);
+  console.log(`Shapes          : ${parsed.shape.length}`);
+  console.log(`BOM Lines       : ${bom.rows.length}`);
+  console.log(`EasyEDA Prefixes: ${seenPrefixes.size} unique (sample: ${prefixSample}, ...)`);
+  console.log('ERC Status      : PASS (0 errors)');
   console.log(`Written    : ${jsonPath}`);
   console.log(`Written    : ${bomPath}`);
   console.log(`Written    : ${svgPath}`);
