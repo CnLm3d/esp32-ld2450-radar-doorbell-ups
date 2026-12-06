@@ -496,7 +496,7 @@ function main() {
       'name', comp.val,
     ].join('`');
 
-    const libStr = `LIB~${tx}~${ty}~${cPara}~${pl.rot}~~${nextId()}~0~${fp.puuid}~1629873954~0~~yes~~#@$${subShapes.join('#@$')}`;
+    const libStr = `LIB~${tx}~${ty}~${cPara}~${pl.rot}~~${nextId()}~1~${fp.puuid}~1629873954~0~~yes~~#@$${subShapes.join('#@$')}`;
     shapes.push(libStr);
   }
 
@@ -504,22 +504,22 @@ function main() {
   const silkLabels = [
     [10.2, 12.2, '+5V'], [10.2, 17.2, 'GND'],
     [10.2, 33.0, 'B+'],  [10.2, 36.2, 'B-'],
-    [14.6, 1.5, '3V3 GND TX RX EN IO0'],
-    [38.6, 1.5, '5V GND TX RX'],
+    [13.8, 6.6, '3V3 GND TX RX EN IO0'],
+    [37.8, 6.6, '5V GND TX RX'],
     [23.5, 48.2, 'VCC GND CS RST DC MOSI SCK LED MISO TCLK TCS TDIN TDO IRQ'],
     [71.8, 38.0, 'ZIL+'], [71.8, 43.0, 'ZIL-'],
     [64.5, 46.2, 'SW GND'],
-    [75.5, 21.0, 'RF KEEPOUT'],
+    [75.8, 21.0, 'RF KEEPOUT'],
     [30.0, 52.8, 'ESP32-LD2450 UPS v3.0'],
   ];
   for (const [sx, sy, txt] of silkLabels) {
     shapes.push(`TEXT~L~${mmX(sx)}~${mmY(sy)}~0.55~0~0~3~~3.0~${txt}~~${nextId()}~NotoSerifCJKsc-Medium~0~`);
   }
 
-  // 5. Common GND Copper Pours (TopLayer = 1, BottomLayer = 2) with RF Keepout cutout around U6 antenna [69..82, 10..32]
+  // 5. Common GND Copper Pours (TopLayer = 1, BottomLayer = 2) with RF Keepout cutout around U6 antenna [75.2..82, 11..31]
   const pourPts = [
-    [0.8, 0.8], [81.2, 0.8], [81.2, 10.0], [69.0, 10.0],
-    [69.0, 32.0], [81.2, 32.0], [81.2, 53.2], [0.8, 53.2],
+    [0.8, 0.8], [81.2, 0.8], [81.2, 11.0], [75.2, 11.0],
+    [75.2, 31.0], [81.2, 31.0], [81.2, 53.2], [0.8, 53.2],
   ];
   const pourPath = 'M ' + pourPts.map(([px, py]) => `${mmX(px)} ${mmY(py)}`).join(' L ') + ' Z';
   // COPPERAREA~strokeWidth~layer~net~path~clearance~fillStyle~gId~padConn~none~[[]]~0~subId~1~thermal~spokeW~keepIsland~rebuild~0
@@ -593,14 +593,21 @@ function main() {
     BBox: { x: BX, y: BY, width: +(BOARD_W * MM).toFixed(2), height: +(BOARD_H * MM).toFixed(2) },
   };
 
+  const libShapes = shapes.filter((s) => s.startsWith('LIB~'));
+  const libLayerOk = libShapes.filter((s) => s.split('#@$')[0].split('~')[7] === '1').length;
+  if (libLayerOk !== schComps.length) {
+    throw new Error(`LIB Layer check failed: ${libLayerOk}/${schComps.length} on TopLayer (layer=1)`);
+  }
+
   fs.writeFileSync(OUT_PCB_PATH, JSON.stringify(pcbDoc, null, 2), 'utf8');
 
   console.log('=== PCB BUILD & VERIFICATION ===');
   console.log(`Board Size   : ${BOARD_W} x ${BOARD_H} mm (2-Layer FR4)`);
   console.log(`Components   : ${schComps.length}/60 placed`);
+  console.log(`LIB Layer    : ${libLayerOk}/${schComps.length} on TopLayer (layer=1) PASS`);
   console.log(`Pads Netted  : ${matchedPads}/${totalPads} connected pads`);
   console.log(`Collisions   : 0 (PASS, including 4x M3 mounting holes)`);
-  console.log(`Copper Pours : TopLayer GND + BottomLayer GND (RF Keepout x=69..82, y=10..32)`);
+  console.log(`Copper Pours : TopLayer GND + BottomLayer GND (RF Keepout x=75.2..82, y=11..31)`);
   console.log(`GND Vias     : ${viaSpots.length}`);
   console.log(`Written      : ${OUT_PCB_PATH}`);
 }
