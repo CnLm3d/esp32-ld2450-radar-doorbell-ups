@@ -1,0 +1,220 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 555" width="820" height="555" style="background:#0b1120;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;">
+        <defs>
+          <pattern id="grid5mm" width="50" height="50" patternUnits="userSpaceOnUse">
+            <path d="M 50 0 L 0 0 0 50" fill="none" stroke="rgba(255,255,255,0.06)" stroke-width="1"/>
+          </pattern>
+          <pattern id="rfHatch" width="8" height="8" patternTransform="rotate(45)" patternUnits="userSpaceOnUse">
+            <line x1="0" y1="0" x2="0" y2="8" stroke="rgba(250,204,21,0.42)" stroke-width="2"/>
+          </pattern>
+          <marker id="arrowOrg" markerWidth="6" markerHeight="6" refX="5" refY="3" orient="auto">
+            <path d="M0,0 L6,3 L0,6 Z" fill="#fb923c"/>
+          </marker>
+        </defs>
+
+        <!-- PCB Board 82x54mm -->
+        <rect x="0" y="0" width="820" height="540" rx="22" fill="#0f3f26" stroke="#22c55e" stroke-width="2"/>
+        <rect x="0" y="0" width="820" height="540" rx="22" fill="url(#grid5mm)"/>
+
+        <!-- 4x M3 Mounting Holes -->
+        <g>
+          <circle cx="40" cy="40" r="19" fill="#eab308"/><circle cx="40" cy="40" r="11" fill="#090d16"/>
+          <circle cx="780" cy="40" r="19" fill="#eab308"/><circle cx="780" cy="40" r="11" fill="#090d16"/>
+          <circle cx="40" cy="500" r="19" fill="#eab308"/><circle cx="40" cy="500" r="11" fill="#090d16"/>
+          <circle cx="780" cy="500" r="19" fill="#eab308"/><circle cx="780" cy="500" r="11" fill="#090d16"/>
+        </g>
+
+        <!-- Rear 18650 Holder Dashed Outline (75x21mm centered) -->
+        <rect x="45" y="165" width="730" height="210" rx="8" fill="none" stroke="#a78bfa" stroke-width="1.6" stroke-dasharray="7,5"/>
+        <text x="410" y="286" text-anchor="middle" font-size="11" font-weight="700" fill="rgba(196,181,253,0.45)">ARKA YÃœZ: 18650 YUVASI (75Ã—21mm)</text>
+
+        <!-- Functional Zone Highlights -->
+        <!-- Zone 1: 5V Input + TP4056 + UPS + 3.3V LDO -->
+        <rect x="10" y="95" width="320" height="180" rx="6" fill="rgba(251,191,36,0.10)" stroke="rgba(251,191,36,0.45)" stroke-width="1.2"/>
+        <text x="96" y="108" font-size="9.5" font-weight="700" fill="#fcd34d">1. 5V ÅARJ + UPS + 3.3V</text>
+
+        <!-- Zone 2: Battery + BMS + INA219 -->
+        <rect x="10" y="285" width="320" height="165" rx="6" fill="rgba(251,113,133,0.10)" stroke="rgba(251,113,133,0.45)" stroke-width="1.2"/>
+        <text x="96" y="298" font-size="9.5" font-weight="700" fill="#fda4af">2. PÄ°L + DW01/FL8205 + INA219</text>
+
+        <!-- Zone 3: MT3608 5V Boost -->
+        <rect x="345" y="95" width="185" height="175" rx="6" fill="rgba(251,146,60,0.12)" stroke="rgba(251,146,60,0.5)" stroke-width="1.2"/>
+        <text x="355" y="108" font-size="9.5" font-weight="700" fill="#fdba74">3. MT3608 5V BOOST</text>
+
+        <!-- Zone 4: ESP32 + RF Keepout -->
+        <rect x="545" y="95" width="270" height="195" rx="6" fill="rgba(34,211,238,0.08)" stroke="rgba(34,211,238,0.4)" stroke-width="1.2"/>
+
+        <!-- Zone 5: PC817C + Bell + Door Reed -->
+        <rect x="515" y="305" width="298" height="180" rx="6" fill="rgba(52,211,153,0.10)" stroke="rgba(52,211,153,0.45)" stroke-width="1.2"/>
+        <text x="524" y="320" font-size="9.5" font-weight="700" fill="#6ee7b7">5. PC817C + ZÄ°L + KONTAK</text>
+
+        <!-- TOP HEADERS: J3 PROG (6-pin) & J5 LD2450 (4-pin) -->
+        <g>
+          <rect x="150" y="18" width="154" height="28" rx="2" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+          <circle cx="163" cy="32" r="5" fill="#facc15"/><circle cx="188" cy="32" r="5" fill="#facc15"/>
+          <circle cx="214" cy="32" r="5" fill="#facc15"/><circle cx="239" cy="32" r="5" fill="#facc15"/>
+          <circle cx="265" cy="32" r="5" fill="#facc15"/><circle cx="290" cy="32" r="5" fill="#facc15"/>
+          <text x="163" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">3V3</text>
+          <text x="188" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">GND</text>
+          <text x="214" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">TX</text>
+          <text x="239" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">RX</text>
+          <text x="265" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#fcd34d">EN</text>
+          <text x="290" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#fcd34d">IO0</text>
+          <text x="227" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cbd5e1">J3 PROG (6P)</text>
+
+          <rect x="395" y="18" width="104" height="28" rx="2" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+          <circle cx="408" cy="32" r="5" fill="#facc15"/><circle cx="434" cy="32" r="5" fill="#facc15"/>
+          <circle cx="460" cy="32" r="5" fill="#facc15"/><circle cx="486" cy="32" r="5" fill="#facc15"/>
+          <text x="408" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#fb923c">5V</text>
+          <text x="434" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">GND</text>
+          <text x="460" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">TX</text>
+          <text x="486" y="60" text-anchor="middle" font-size="9" font-weight="700" fill="#38bdf8">RX</text>
+          <text x="447" y="74" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cbd5e1">J5 LD2450 (4P)</text>
+        </g>
+
+        <!-- ZONE 1 COMPONENTS -->
+        <g>
+          <!-- J1 5V Screw Terminal -->
+          <rect x="6" y="115" width="76" height="100" rx="3" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.4"/>
+          <circle cx="44" cy="142" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <line x1="34" y1="142" x2="54" y2="142" stroke="#334155" stroke-width="2"/>
+          <circle cx="44" cy="188" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <line x1="34" y1="188" x2="54" y2="188" stroke="#334155" stroke-width="2"/>
+          <text x="44" y="109" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">J1 5V</text>
+          <text x="86" y="146" font-size="9.5" font-weight="700" fill="#fde047">+5V</text>
+          <text x="86" y="192" font-size="9.5" font-weight="700" fill="#e2e8f0">GND</text>
+
+          <!-- U2 TP4056 + LEDs -->
+          <rect x="120" y="128" width="54" height="44" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="147" y="154" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f8fafc">TP4056</text>
+          <rect x="124" y="184" width="18" height="10" rx="1" fill="#ef4444"/><text x="133" y="204" text-anchor="middle" font-size="8" fill="#fca5a5">D1</text>
+          <rect x="152" y="184" width="18" height="10" rx="1" fill="#22c55e"/><text x="161" y="204" text-anchor="middle" font-size="8" fill="#86efac">D2</text>
+
+          <!-- D3 B5819W + Q2 AO3401A + C5/C6 + U3 AP2112K -->
+          <rect x="200" y="124" width="38" height="22" rx="2" fill="#27272a" stroke="#eab308" stroke-width="1"/>
+          <text x="219" y="139" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fde047">D3 B5819</text>
+          <rect x="200" y="162" width="38" height="24" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1"/>
+          <text x="219" y="178" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f8fafc">Q2 FET</text>
+          <rect x="258" y="124" width="52" height="20" rx="2" fill="#a8824c" stroke="#fde68a" stroke-width="1"/>
+          <text x="284" y="137" text-anchor="middle" font-size="8" font-weight="700" fill="#0f172a">C5/C6 22u</text>
+          <rect x="248" y="210" width="62" height="32" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1"/>
+          <text x="279" y="229" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f8fafc">U3 3.3V</text>
+          <text x="165" y="242" text-anchor="middle" font-size="8.5" fill="#cbd5e1">R9/R10 VBUS_SENSE</text>
+        </g>
+
+        <!-- ZONE 2 COMPONENTS -->
+        <g>
+          <!-- J2 PH2.0-2P -->
+          <rect x="6" y="315" width="66" height="82" rx="3" fill="#e2e8f0" stroke="#64748b" stroke-width="1.4"/>
+          <text x="39" y="360" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">J2 PIL</text>
+          <text x="76" y="338" font-size="9.5" font-weight="700" fill="#fda4af">B+</text>
+          <text x="76" y="384" font-size="9.5" font-weight="700" fill="#e2e8f0">B-</text>
+
+          <!-- R24 0.1R Shunt right next to B+ -->
+          <rect x="108" y="316" width="52" height="26" rx="2" fill="#0f172a" stroke="#f43f5e" stroke-width="1.3"/>
+          <text x="134" y="332" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fda4af">R24 0.1Î©</text>
+
+          <!-- U5 INA219 right beside R24 -->
+          <rect x="195" y="308" width="76" height="40" rx="2" fill="#18181b" stroke="#fb7185" stroke-width="1.3"/>
+          <text x="233" y="326" text-anchor="middle" font-size="9.5" font-weight="700" fill="#f8fafc">U5 INA219</text>
+          <text x="233" y="340" text-anchor="middle" font-size="8" fill="#fda4af">Kelvin I2C</text>
+
+          <!-- U1 DW01-HT + Q1 FL8205 -->
+          <rect x="108" y="376" width="64" height="36" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="140" y="398" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">U1 DW01</text>
+          <rect x="195" y="372" width="76" height="44" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1.2"/>
+          <text x="233" y="398" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">Q1 FL8205</text>
+        </g>
+
+        <!-- ZONE 3 COMPONENTS: MT3608 + L1 + SS34 -->
+        <g>
+          <rect x="358" y="138" width="56" height="38" rx="2" fill="#18181b" stroke="#fb923c" stroke-width="1.3"/>
+          <text x="386" y="160" text-anchor="middle" font-size="9" font-weight="700" fill="#f8fafc">MT3608</text>
+
+          <rect x="432" y="118" width="62" height="54" rx="4" fill="#334155" stroke="#cbd5e1" stroke-width="1.3"/>
+          <text x="463" y="144" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">L1</text>
+          <text x="463" y="159" text-anchor="middle" font-size="9" fill="#cbd5e1">22uH</text>
+
+          <rect x="434" y="186" width="56" height="30" rx="2" fill="#18181b" stroke="#eab308" stroke-width="1.2"/>
+          <text x="462" y="205" text-anchor="middle" font-size="9" font-weight="700" fill="#fde047">D4 SS34</text>
+
+          <text x="435" y="236" text-anchor="middle" font-size="8.5" fill="#fdba74">R12:22k  R13:3k (5.00V)</text>
+          <text x="435" y="252" text-anchor="middle" font-size="8.5" fill="#fde68a">C12 / C13 (22uF)</text>
+          <line x1="408" y1="95" x2="408" y2="52" stroke="#fb923c" stroke-width="1.6" stroke-dasharray="3,2" marker-end="url(#arrowOrg)"/>
+        </g>
+
+        <!-- ZONE 4 COMPONENTS: ESP32-WROOM-32E + RF KEEPOUT -->
+        <g>
+          <!-- RF Keepout Hatched Area -->
+          <rect x="712" y="103" width="100" height="182" rx="3" fill="url(#rfHatch)" stroke="#facc15" stroke-width="1.4" stroke-dasharray="5,3"/>
+          <!-- ESP32 Module Body -->
+          <rect x="556" y="112" width="156" height="164" rx="2" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <rect x="712" y="112" width="94" height="164" rx="2" fill="#18181b" stroke="#475569" stroke-width="1"/>
+          <!-- Gold Meander Antenna -->
+          <path d="M 730 140 h 55 v 18 h -42 v 18 h 42 v 18 h -42 v 18 h 42 v 18 h -55" fill="none" stroke="#facc15" stroke-width="4" stroke-linecap="square"/>
+          <text x="634" y="188" text-anchor="middle" font-size="12" font-weight="700" fill="#0f172a">U6 ESP32-WROOM-32E</text>
+          <text x="634" y="208" text-anchor="middle" font-size="9" fill="#334155">Wi-Fi / BT Shield</text>
+          <text x="759" y="266" text-anchor="middle" font-size="8.5" font-weight="700" fill="#fde047">RF KEEPOUT</text>
+        </g>
+
+        <!-- ZONE 5 COMPONENTS: PC817C + J6 ZIL + J7 REED -->
+        <g>
+          <rect x="526" y="346" width="38" height="22" rx="2" fill="#0f172a" stroke="#94a3b8" stroke-width="1"/>
+          <text x="545" y="361" text-anchor="middle" font-size="8.5" fill="#e2e8f0">R23</text>
+
+          <rect x="580" y="335" width="76" height="48" rx="3" fill="#18181b" stroke="#34d399" stroke-width="1.3"/>
+          <text x="618" y="357" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">U7 PC817C</text>
+          <text x="618" y="372" text-anchor="middle" font-size="8" fill="#6ee7b7">DIP-4 Ä°zole</text>
+
+          <!-- J6 ZIL Green Terminal -->
+          <rect x="738" y="318" width="76" height="100" rx="3" fill="#16a34a" stroke="#bbf7d0" stroke-width="1.4"/>
+          <circle cx="776" cy="345" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <line x1="766" y1="345" x2="786" y2="345" stroke="#334155" stroke-width="2"/>
+          <circle cx="776" cy="391" r="14" fill="#cbd5e1" stroke="#475569" stroke-width="1.5"/>
+          <line x1="766" y1="391" x2="786" y2="391" stroke="#334155" stroke-width="2"/>
+          <text x="776" y="432" text-anchor="middle" font-size="10" font-weight="700" fill="#f8fafc">J6 ZÄ°L</text>
+          <text x="732" y="349" text-anchor="end" font-size="9.5" font-weight="700" fill="#fde047">ZIL+</text>
+          <text x="732" y="395" text-anchor="end" font-size="9.5" font-weight="700" fill="#e2e8f0">ZIL-</text>
+
+          <!-- J7 Door Reed Switch -->
+          <rect x="650" y="446" width="54" height="28" rx="2" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+          <circle cx="664" cy="460" r="5" fill="#facc15"/><circle cx="690" cy="460" r="5" fill="#facc15"/>
+          <text x="638" y="464" text-anchor="end" font-size="9.5" font-weight="700" fill="#6ee7b7">J7 KAPI (SW/GND)</text>
+        </g>
+
+        <!-- BOTTOM HEADER: Q3 Backlight MOSFET + J4 14-PIN ILI9341 -->
+        <g>
+          <rect x="382" y="420" width="60" height="28" rx="2" fill="#18181b" stroke="#94a3b8" stroke-width="1"/>
+          <text x="412" y="438" text-anchor="middle" font-size="8.5" font-weight="700" fill="#f8fafc">Q3 BL FET</text>
+
+          <rect x="215" y="492" width="356" height="28" rx="2" fill="#18181b" stroke="#52525b" stroke-width="1"/>
+          <!-- 14 pins spaced by 25.4px -->
+          <circle cx="228" cy="506" r="5" fill="#facc15"/><circle cx="253" cy="506" r="5" fill="#facc15"/>
+          <circle cx="279" cy="506" r="5" fill="#facc15"/><circle cx="304" cy="506" r="5" fill="#facc15"/>
+          <circle cx="329" cy="506" r="5" fill="#facc15"/><circle cx="355" cy="506" r="5" fill="#facc15"/>
+          <circle cx="380" cy="506" r="5" fill="#facc15"/><circle cx="406" cy="506" r="5" fill="#facc15"/>
+          <circle cx="431" cy="506" r="5" fill="#facc15"/><circle cx="456" cy="506" r="5" fill="#facc15"/>
+          <circle cx="482" cy="506" r="5" fill="#facc15"/><circle cx="507" cy="506" r="5" fill="#facc15"/>
+          <circle cx="533" cy="506" r="5" fill="#facc15"/><circle cx="558" cy="506" r="5" fill="#facc15"/>
+
+          <g font-size="7.5" font-weight="700" fill="#f8fafc" text-anchor="start">
+            <text transform="translate(231,486) rotate(-55)">VCC</text>
+            <text transform="translate(256,486) rotate(-55)">GND</text>
+            <text transform="translate(282,486) rotate(-55)">CS</text>
+            <text transform="translate(307,486) rotate(-55)">RST</text>
+            <text transform="translate(332,486) rotate(-55)">DC</text>
+            <text transform="translate(358,486) rotate(-55)">MOSI</text>
+            <text transform="translate(383,486) rotate(-55)">SCK</text>
+            <text transform="translate(409,486) rotate(-55)" fill="#fde047">LED</text>
+            <text transform="translate(434,486) rotate(-55)">MISO</text>
+            <text transform="translate(459,486) rotate(-55)">TCLK</text>
+            <text transform="translate(485,486) rotate(-55)">TCS</text>
+            <text transform="translate(510,486) rotate(-55)">TDIN</text>
+            <text transform="translate(536,486) rotate(-55)">TDO</text>
+            <text transform="translate(561,486) rotate(-55)">IRQ</text>
+          </g>
+          <text x="393" y="534" text-anchor="middle" font-size="9.5" font-weight="700" fill="#cbd5e1">J4 ILI9341 2.4" + XPT2046 (14-PIN TEK SIRA)</text>
+        </g>
+
+        <!-- Dimension Callout -->
+        <text x="410" y="552" text-anchor="middle" font-size="9.5" fill="#94a3b8">â† 82 mm Ã— 54 mm (2 Katman FR4) â€” 4Ã— M3 Montaj DeliÄŸi â†’</text>
+      </svg>
