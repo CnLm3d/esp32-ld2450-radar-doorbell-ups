@@ -90,7 +90,7 @@ function makeIC(cfg) {
   };
 }
 
-function makeTwoPinH(des, val, pkg, lcsc, x, y, net1, net2, n1 = '1', n2 = '2', kind = 'PASSIVE') {
+function makeTwoPinH(des, val, pkg, lcsc, x, y, net1, net2, n1 = '1', n2 = '2', kind = 'PASSIVE', p1 = '1', p2 = '2') {
   const gx = Math.round(x / 10) * 10;
   const gy = Math.round(y / 10) * 10;
   const gw = 40;
@@ -107,8 +107,8 @@ function makeTwoPinH(des, val, pkg, lcsc, x, y, net1, net2, n1 = '1', n2 = '2', 
     w: gw,
     h: gh,
     pins: [
-      { num: '1', name: n1, net: net1, side: 'L', bx: gx, by: gy + 10, px: gx - 10, py: gy + 10 },
-      { num: '2', name: n2, net: net2, side: 'R', bx: gx + gw, by: gy + 10, px: gx + gw + 10, py: gy + 10 },
+      { num: p1, name: n1, net: net1, side: 'L', bx: gx, by: gy + 10, px: gx - 10, py: gy + 10 },
+      { num: p2, name: n2, net: net2, side: 'R', bx: gx + gw, by: gy + 10, px: gx + gw + 10, py: gy + 10 },
     ],
   };
 }
@@ -201,9 +201,9 @@ function buildCircuit() {
 
   // Charge/Standby LEDs powered from 3V3 so CHG_STAT stays <=3.3V safe for ESP32 IO35
   C.push(makeResH('R6', '1k', 'R0603', 'C21190', 600, 140, '3V3', 'LED_CHG_A'));
-  C.push(makeTwoPinH('D1', 'LED-RED', 'LED-SMD_L1.6-W0.8-R-RD', 'C2286', 670, 140, 'LED_CHG_A', 'CHG_STAT', 'A', 'K', 'LED'));
+  C.push(makeTwoPinH('D1', 'LED-RED', 'LED-SMD_L1.6-W0.8-R-RD', 'C2286', 670, 140, 'LED_CHG_A', 'CHG_STAT', 'A', 'K', 'LED', '1', '2'));
   C.push(makeResH('R7', '1k', 'R0603', 'C21190', 600, 180, '3V3', 'LED_STD_A'));
-  C.push(makeTwoPinH('D2', 'LED-GRN', 'LED0603-RD', 'C72043', 670, 180, 'LED_STD_A', 'STDBY_LED', 'A', 'K', 'LED'));
+  C.push(makeTwoPinH('D2', 'LED-GRN', 'LED0603-RD', 'C72043', 670, 180, 'LED_STD_A', 'STDBY_LED', 'A', 'C', 'LED', '2', '1'));
 
   // Battery connector J2 + DW01-HT + FL8205 (TSSOP-8) Protection
   C.push(makeIC({
@@ -286,7 +286,7 @@ function buildCircuit() {
 
   // MT3608 5V Radar Boost (MT3608 + 22uH + SS34 + 2x 22uF donor module compatible)
   C.push(makeCapV('C11', '22uF', 'C0805', 'C45783', 70, 1070, 'VSYS', 'GND'));
-  C.push(makeTwoPinH('L1', '22uH (MT3608 Modul)', 'IND-SMD_CD54_5.8x5.2', 'C167222', 140, 1060, 'VSYS', 'BOOST_SW', '1', '2', 'IND'));
+  C.push(makeTwoPinH('L1', '22uH (MT3608 Modul)', 'IND-SMD_L5.8-W5.2_CD54', 'C2826664', 140, 1060, 'VSYS', 'BOOST_SW', '1', '2', 'IND'));
   C.push(makeResH('R11', '100k', 'R0603', 'C25803', 140, 1140, '3V3', 'RADAR_5V_EN'));
 
   C.push(makeIC({
@@ -304,16 +304,16 @@ function buildCircuit() {
     ],
   }));
 
-  C.push(makeTwoPinH('D4', 'SS34 (3A 40V)', 'SMA_DO-214AC', 'C8678', 470, 1050, 'BOOST_SW', '5V_RADAR', '+', '-', 'DIODE'));
-  C.push(makeResH('R12', '22k 1%', 'R0603', 'C25768', 470, 1120, '5V_RADAR', 'BOOST_FB'));
-  C.push(makeResV('R13', '3k 1%', 'R0603', 'C22977', 570, 1160, 'BOOST_FB', 'GND'));
+  C.push(makeTwoPinH('D4', 'SS34 (3A 40V)', 'SMA_L4.3-W2.6-LS5.2-RD', 'C8678', 470, 1050, 'BOOST_SW', '5V_RADAR', 'A', 'K', 'DIODE', '2', '1'));
+  C.push(makeResH('R12', '22k 1%', 'R0603', 'C2907128', 470, 1120, '5V_RADAR', 'BOOST_FB'));
+  C.push(makeResV('R13', '3k 1%', 'R0603', 'C2907162', 570, 1160, 'BOOST_FB', 'GND'));
   C.push(makeCapV('C12', '22uF', 'C0805', 'C45783', 630, 1060, '5V_RADAR', 'GND'));
   C.push(makeCapV('C13', '22uF', 'C0805', 'C45783', 690, 1060, '5V_RADAR', 'GND'));
 
   // =========================================================================
   // SECTION 3: INA219 BATTERY VOLTAGE & CURRENT MONITOR (x:760..1340, y:980..1420)
   // =========================================================================
-  C.push(makeResH('R24', '0.1R 1%', 'R1206', 'C25077', 810, 1050, 'VBAT_CELL', 'VBAT'));
+  C.push(makeResH('R24', '0.1R 1%', 'R1206', 'C25334', 810, 1050, 'VBAT_CELL', 'VBAT'));
   C.push(makeCapV('C14', '100nF', 'C0603', 'C14663', 820, 1150, '3V3', 'GND'));
 
   C.push(makeIC({
@@ -391,7 +391,7 @@ function buildCircuit() {
 
   // J3 6-pin UART Programming Header
   C.push(makeIC({
-    des: 'J3', val: 'HDR-1x6P 2.54mm (PROG)', pkg: 'HDR-TH_6P-P2.54-V-1X6', lcsc: 'C124379',
+    des: 'J3', val: 'HDR-1x6P 2.54mm (PROG)', pkg: 'HDR-TH_6P-P2.54-V-M', lcsc: 'C492405',
     kind: 'CONN', x: 1150, y: 630, w: 120, h: 140,
     left: [
       { num: '1', name: '3V3', net: '3V3' },
@@ -407,7 +407,7 @@ function buildCircuit() {
   // SECTION 5: ILI9341 14-PIN + BL SWITCH + LD2450 + TLP222A + REED (x:1360..2180, y:20..1420)
   // =========================================================================
   C.push(makeIC({
-    des: 'J4', val: 'ILI9341 2.4" + XPT2046 (14P)', pkg: 'HDR-TH_14P-P2.54-V-1X14', lcsc: 'C124387',
+    des: 'J4', val: 'ILI9341 2.4" + XPT2046 (14P)', pkg: 'HDR-TH_14P-P2.54-V-F-1', lcsc: 'C2897377',
     kind: 'CONN', x: 1520, y: 70, w: 180, h: 300,
     left: [
       { num: '1', name: 'VCC', net: '3V3' },
@@ -435,7 +435,7 @@ function buildCircuit() {
 
   // J5 HLK-LD2450 4-pin Header
   C.push(makeIC({
-    des: 'J5', val: 'HLK-LD2450 (4P)', pkg: 'HDR-TH_4P-P2.54-V-1X4', lcsc: 'C124377',
+    des: 'J5', val: 'HLK-LD2450 (4P)', pkg: 'HDR-TH_4P-P2.54-V-M', lcsc: 'C492403',
     kind: 'CONN', x: 1520, y: 470, w: 160, h: 100,
     left: [
       { num: '1', name: '5V', net: '5V_RADAR' },
@@ -448,7 +448,7 @@ function buildCircuit() {
   // J7 Optional Door Magnetic Reed Switch Header
   C.push(makeResH('R22', '10k', 'R0603', 'C25804', 1520, 680, '3V3', 'DOOR_SW'));
   C.push(makeIC({
-    des: 'J7', val: 'KAPI KONTAK (REED)', pkg: 'HDR-TH_2P-P2.54-V-1X2', lcsc: 'C124375',
+    des: 'J7', val: 'KAPI KONTAK (REED)', pkg: 'HDR-TH_2P-P2.54-V-M', lcsc: 'C492401',
     kind: 'CONN', x: 1520, y: 740, w: 160, h: 60,
     left: [
       { num: '1', name: 'SW', net: 'DOOR_SW' },
@@ -535,7 +535,7 @@ function runERC(components) {
 // =========================================================================
 // EASYEDA STANDARD v6.5 JSON SERIALIZER
 // =========================================================================
-function buildEasyEDAJson(components) {
+function buildEasyEDAJson(components, lcscCache) {
   const shapes = [];
 
   // Section frames & titles
@@ -544,7 +544,13 @@ function buildEasyEDAJson(components) {
     shapes.push(`T~L~${sec.x + 12}~${sec.y + 22}~0~#1E3A8A~Times New Roman~11pt~bold~~~comment~${sec.title}~1~start~${nextId()}~0`);
   }
 
-  for (const comp of components) {
+  for (let compIdx = 0; compIdx < components.length; compIdx++) {
+    const comp = components[compIdx];
+    const meta = lcscCache[comp.lcsc];
+    if (!meta || !meta.puuid || !meta.uuid) {
+      throw new Error(`Missing EasyEDA puuid/uuid in lcsc_cache.json for ${comp.des} (${comp.lcsc})`);
+    }
+    const pkgName = meta.package || comp.pkg;
     const subShapes = [];
     const cx = comp.x + comp.w / 2;
     const cy = comp.y + comp.h / 2;
@@ -621,15 +627,20 @@ function buildEasyEDAJson(components) {
     }
 
     const cPara = [
-      'package', comp.pkg,
+      'package', pkgName,
       'pre', comp.des.replace(/\d+$/, '?'),
       'name', comp.val,
+      'BOM_Supplier', 'LCSC',
+      'BOM_Supplier Part', comp.lcsc,
+      'BOM_Manufacturer Part', comp.mfg,
+      'Contributor', 'LCSC',
       'Supplier', 'LCSC',
       'Supplier Part', comp.lcsc,
       'Manufacturer Part', comp.mfg,
     ].join('`');
 
-    const libStr = `LIB~${cx}~${cy}~${cPara}~0~0~${nextId()}~~0~~0#@$${subShapes.join('#@$')}`;
+    const bindId = (compIdx + 1).toString(16).padStart(16, '0');
+    const libStr = `LIB~${cx}~${cy}~${cPara}~~0~${nextId()}~${meta.puuid}~${meta.uuid}~0~${bindId}~yes~yes#@$${subShapes.join('#@$')}`;
     shapes.push(libStr);
 
     // Wire stubs + Net labels / GND flags
@@ -805,22 +816,42 @@ function buildBOMCsv(components) {
 // MAIN
 // =========================================================================
 function main() {
+  const cachePath = path.join(__dirname, 'lcsc_cache.json');
+  const lcscCache = JSON.parse(fs.readFileSync(cachePath, 'utf8'));
+
   const components = buildCircuit();
+  // Sync component package names to exact cached EasyEDA footprint names
+  for (const c of components) {
+    const meta = lcscCache[c.lcsc];
+    if (!meta) throw new Error(`Missing LCSC cache entry for ${c.des} (${c.lcsc})`);
+    if (meta.package) c.pkg = meta.package;
+  }
+
   const erc = runERC(components);
 
-  const easyedaObj = buildEasyEDAJson(components);
+  const easyedaObj = buildEasyEDAJson(components, lcscCache);
   const easyedaJson = JSON.stringify(easyedaObj, null, 2);
 
-  // Verify JSON parses cleanly and all EasyEDA T~P~ prefixes at index 12 are unique
+  // Verify JSON parses cleanly, prefixes are unique, and every component has valid 32-hex puuid/uuid + matching padNums
   const parsed = JSON.parse(easyedaJson);
   if (parsed.head.docType !== '1' || !Array.isArray(parsed.shape) || parsed.shape.length === 0) {
     throw new Error('EasyEDA JSON sanity check failed');
   }
 
+  const hex32 = /^[0-9a-f]{32}$/i;
   const seenPrefixes = new Set();
+  const libShapes = [];
   for (const s of parsed.shape) {
     if (!s.startsWith('LIB~')) continue;
-    const tp = s.split('#@$').find((part) => part.startsWith('T~P~'));
+    libShapes.push(s);
+    const parts = s.split('#@$');
+    const hdr = parts[0].split('~');
+    const puuid = hdr[7];
+    const uuid = hdr[8];
+    if (!hex32.test(puuid) || !hex32.test(uuid)) {
+      throw new Error(`Invalid EasyEDA puuid/uuid in LIB header: puuid="${puuid}" uuid="${uuid}"`);
+    }
+    const tp = parts.find((part) => part.startsWith('T~P~'));
     if (!tp) throw new Error('EasyEDA LIB missing T~P~ prefix');
     const fields = tp.split('~');
     const prefix = fields[12];
@@ -834,6 +865,19 @@ function main() {
   }
   if (seenPrefixes.size !== components.length) {
     throw new Error(`Prefix count mismatch: ${seenPrefixes.size} vs ${components.length}`);
+  }
+
+  // Footprint Pad Number ERC
+  let padChecks = 0;
+  for (const comp of components) {
+    const meta = lcscCache[comp.lcsc];
+    const padSet = new Set(meta.padNums || []);
+    for (const p of comp.pins) {
+      if (!padSet.has(p.num)) {
+        throw new Error(`Footprint Pad ERC FAIL: ${comp.des} (${comp.lcsc} / ${meta.package}) schematic pin "${p.num}" missing from PCB pads [${meta.padNums.join(',')}]`);
+      }
+      padChecks++;
+    }
   }
 
   const svg = buildSVG(components);
@@ -855,6 +899,7 @@ function main() {
   console.log(`Shapes          : ${parsed.shape.length}`);
   console.log(`BOM Lines       : ${bom.rows.length}`);
   console.log(`EasyEDA Prefixes: ${seenPrefixes.size} unique (sample: ${prefixSample}, ...)`);
+  console.log(`Footprint ERC   : ${libShapes.length}/${components.length} puuid + ${padChecks}/${erc.totalPins} pad numbers matched PASS`);
   console.log('ERC Status      : PASS (0 errors)');
   console.log(`Written    : ${jsonPath}`);
   console.log(`Written    : ${bomPath}`);

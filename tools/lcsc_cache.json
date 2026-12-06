@@ -1,0 +1,1286 @@
+﻿{
+    "C474881":  {
+                    "lcsc":  "C474881",
+                    "title":  "KF301-5.0-2P",
+                    "uuid":  "45ddbab4559a43c6bc95d2ca22fb25a0",
+                    "puuid":  "c444d117946441c3ab8b7492a6a9cd72",
+                    "package":  "CONN-TH_P5.00_KF301-5.0-2P",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2"
+                                ]
+                },
+    "C15850":  {
+                   "lcsc":  "C15850",
+                   "title":  "CL21A106KAYNNNE",
+                   "uuid":  "7a0c79967d0e7ae293044fb82790899a",
+                   "puuid":  "2ee8eb13a0124a108e622ce40c0c25a8",
+                   "package":  "C0805",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C725790":  {
+                    "lcsc":  "C725790",
+                    "title":  "TP4056_C725790",
+                    "uuid":  "b21eb32995554ad4aa0546e820a652e2",
+                    "puuid":  "7568fee05bc44581b2c32625ae15b3f8",
+                    "package":  "ESOP-8_L4.9-W3.9-P1.27-LS6.0-BL-EP",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "TEMP"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "PROG"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "GND"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "VCC"
+                                       },
+                                       {
+                                           "num":  "5",
+                                           "name":  "BAT"
+                                       },
+                                       {
+                                           "num":  "6",
+                                           "name":  "STDBY#"
+                                       },
+                                       {
+                                           "num":  "7",
+                                           "name":  "CHRG#"
+                                       },
+                                       {
+                                           "num":  "8",
+                                           "name":  "CE"
+                                       },
+                                       {
+                                           "num":  "9",
+                                           "name":  "EP"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4",
+                                    "5",
+                                    "6",
+                                    "7",
+                                    "8",
+                                    "9"
+                                ]
+                },
+    "C22975":  {
+                   "lcsc":  "C22975",
+                   "title":  "0603WAF2001T5E",
+                   "uuid":  "aa8afcdf2fb7888783da54ff10956e12",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C21190":  {
+                   "lcsc":  "C21190",
+                   "title":  "0603WAF1001T5E",
+                   "uuid":  "597701dbde98d3183fe5df5fb870ec57",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C2286":  {
+                  "lcsc":  "C2286",
+                  "title":  "KT-0603R",
+                  "uuid":  "0806368f73e1232ca543f14a515367b4",
+                  "puuid":  "5294e4298d7a4d9d966148b3893abd7c",
+                  "package":  "LED-SMD_L1.6-W0.8-R-RD",
+                  "symbolPins":  [
+                                     {
+                                         "num":  "2",
+                                         "name":  "K"
+                                     },
+                                     {
+                                         "num":  "1",
+                                         "name":  "A"
+                                     }
+                                 ],
+                  "padNums":  [
+                                  "2",
+                                  "1"
+                              ]
+              },
+    "C72043":  {
+                   "lcsc":  "C72043",
+                   "title":  "19-217/GHC-YR1S2/3T",
+                   "uuid":  "303ea8960e30b8ac9e63b17d909c778d",
+                   "puuid":  "7335dfa67b564d7988d09a073a20aa42",
+                   "package":  "LED0603-RD",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "A"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "C"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C295747":  {
+                    "lcsc":  "C295747",
+                    "title":  "S2B-PH-SM4-TB(LF)(SN)",
+                    "uuid":  "c9bcd71204854866a129a5264511c0b4",
+                    "puuid":  "a54eec112d4e47d8b8028fdda8c2c5b8",
+                    "package":  "CONN-SMD_P2.00_S2B-PH-SM4-TB-LF-SN",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "3"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "4"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4"
+                                ]
+                },
+    "C22775":  {
+                   "lcsc":  "C22775",
+                   "title":  "0603WAF1000T5E",
+                   "uuid":  "2291b26429a0a53b9787e50172e9245c",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C14663":  {
+                   "lcsc":  "C14663",
+                   "title":  "CC0603KRX7R9BB104",
+                   "uuid":  "154b66255b01a09bf1c88bb1ea89be78",
+                   "puuid":  "f8151fdc728a41ebbc304e11d39e5437",
+                   "package":  "C0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C351410":  {
+                    "lcsc":  "C351410",
+                    "title":  "DW01A_C351410",
+                    "uuid":  "846646c1b9e048a8a0cc1de5c79bfb8f",
+                    "puuid":  "9a066f903e65476fa74739d5e9b0ceb9",
+                    "package":  "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "OD"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "VM"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "OC"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "TD"
+                                       },
+                                       {
+                                           "num":  "5",
+                                           "name":  "VCC"
+                                       },
+                                       {
+                                           "num":  "6",
+                                           "name":  "GND"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4",
+                                    "5",
+                                    "6"
+                                ]
+                },
+    "C16052":  {
+                   "lcsc":  "C16052",
+                   "title":  "FS8205A",
+                   "uuid":  "ddf962207c36fc3b0198194b33e3a42c",
+                   "puuid":  "298a2ef2443043dc9f7af065ff52ae2e",
+                   "package":  "TSSOP-8_L4.4-W3.0-P0.65-LS6.4-BL-2",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "1",
+                                          "name":  "D12"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "S1"
+                                      },
+                                      {
+                                          "num":  "3",
+                                          "name":  "S1"
+                                      },
+                                      {
+                                          "num":  "4",
+                                          "name":  "G1"
+                                      },
+                                      {
+                                          "num":  "5",
+                                          "name":  "G2"
+                                      },
+                                      {
+                                          "num":  "6",
+                                          "name":  "S2"
+                                      },
+                                      {
+                                          "num":  "7",
+                                          "name":  "S2"
+                                      },
+                                      {
+                                          "num":  "8",
+                                          "name":  "D12"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "1",
+                                   "2",
+                                   "3",
+                                   "4",
+                                   "8",
+                                   "7",
+                                   "6",
+                                   "5"
+                               ]
+               },
+    "C8598":  {
+                  "lcsc":  "C8598",
+                  "title":  "B5819W_C8598",
+                  "uuid":  "e9e3af65fc87eef7d9725f81b11737ae",
+                  "puuid":  "bbf2d74717914929b5e52e3caa0392b2",
+                  "package":  "SOD-123_L2.7-W1.6-LS3.7-RD-1",
+                  "symbolPins":  [
+                                     {
+                                         "num":  "1",
+                                         "name":  "-"
+                                     },
+                                     {
+                                         "num":  "2",
+                                         "name":  "+"
+                                     }
+                                 ],
+                  "padNums":  [
+                                  "2",
+                                  "1"
+                              ]
+              },
+    "C15127":  {
+                   "lcsc":  "C15127",
+                   "title":  "AO3401A",
+                   "uuid":  "47d98c9c68d6170a5582756e1844827b",
+                   "puuid":  "2a819e02584e46aea9f04b619de61270",
+                   "package":  "SOT-23_L2.9-W1.3-P1.90-LS2.4-BR",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "3",
+                                          "name":  "D"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "G"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "S"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "3",
+                                   "1"
+                               ]
+               },
+    "C25804":  {
+                   "lcsc":  "C25804",
+                   "title":  "0603WAF1002T5E",
+                   "uuid":  "b210af5a1436310a86e8b108e2e5a90b",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C45783":  {
+                   "lcsc":  "C45783",
+                   "title":  "CL21A226MAQNNNE",
+                   "uuid":  "3eed98608c2542ad840aa25932b95975",
+                   "puuid":  "2ee8eb13a0124a108e622ce40c0c25a8",
+                   "package":  "C0805",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C51118":  {
+                   "lcsc":  "C51118",
+                   "title":  "AP2112K-3.3TRG1",
+                   "uuid":  "ed114c3e62d8498cbfcaae87b4acc871",
+                   "puuid":  "7ec9305c6bfd40199d1dde43ba8e9df2",
+                   "package":  "SOT-25-5_L2.9-W1.6-P0.95-LS2.8-BL",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "1",
+                                          "name":  "VIN"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "GND"
+                                      },
+                                      {
+                                          "num":  "3",
+                                          "name":  "EN"
+                                      },
+                                      {
+                                          "num":  "4",
+                                          "name":  "NC"
+                                      },
+                                      {
+                                          "num":  "5",
+                                          "name":  "VOUT"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "4",
+                                   "5",
+                                   "1",
+                                   "2",
+                                   "3"
+                               ]
+               },
+    "C25803":  {
+                   "lcsc":  "C25803",
+                   "title":  "0603WAF1003T5E",
+                   "uuid":  "5ff01e5b28266f76e3c6ac889a7fdd07",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C167222":  {
+                    "lcsc":  "C167222",
+                    "title":  "FXL0630-8R2-M",
+                    "uuid":  "5c50ee84809745de86273476591b933c",
+                    "puuid":  "f5272fe0a0804ff48ea93ff7f6756040",
+                    "package":  "IND-SMD_L7.0-W6.6_FXL0630",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       },
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2"
+                                ]
+                },
+    "C84817":  {
+                   "lcsc":  "C84817",
+                   "title":  "MT3608",
+                   "uuid":  "5129d2cb7f8e600e7152a0ee6ec60b1c",
+                   "puuid":  "9a066f903e65476fa74739d5e9b0ceb9",
+                   "package":  "SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "1",
+                                          "name":  "SW"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "GND"
+                                      },
+                                      {
+                                          "num":  "3",
+                                          "name":  "FB"
+                                      },
+                                      {
+                                          "num":  "4",
+                                          "name":  "EN"
+                                      },
+                                      {
+                                          "num":  "5",
+                                          "name":  "IN"
+                                      },
+                                      {
+                                          "num":  "6",
+                                          "name":  "NC"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "1",
+                                   "2",
+                                   "3",
+                                   "4",
+                                   "5",
+                                   "6"
+                               ]
+               },
+    "C8678":  {
+                  "lcsc":  "C8678",
+                  "title":  "SS34_C8678",
+                  "uuid":  "0eedab92e7aafdde01ddc57928d2356c",
+                  "puuid":  "b7243d11a5f04fb7894887aaa3569585",
+                  "package":  "SMA_L4.3-W2.6-LS5.2-RD",
+                  "symbolPins":  [
+                                     {
+                                         "num":  "2",
+                                         "name":  "A"
+                                     },
+                                     {
+                                         "num":  "1",
+                                         "name":  "K"
+                                     }
+                                 ],
+                  "padNums":  [
+                                  "2",
+                                  "1"
+                              ]
+              },
+    "C25768":  {
+                   "lcsc":  "C25768",
+                   "title":  "0402WGF2202TCE",
+                   "uuid":  "83bb23981e710b3981da6bfc6f55341a",
+                   "puuid":  "fafd024f554e426eb74cf4a204aa88b0",
+                   "package":  "R0402",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C22977":  {
+                   "lcsc":  "C22977",
+                   "title":  "0603WAF200KT5E",
+                   "uuid":  "03797b7aeef1de005406ec6be1cfbd02",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C25077":  {
+                   "lcsc":  "C25077",
+                   "title":  "0402WGF100JTCE",
+                   "uuid":  "a4703cb7c7a6bd58700c63f3708635a1",
+                   "puuid":  "fafd024f554e426eb74cf4a204aa88b0",
+                   "package":  "R0402",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C87469":  {
+                   "lcsc":  "C87469",
+                   "title":  "INA219AIDCNR",
+                   "uuid":  "04611033f2cb441da70cf9f43c272ad6",
+                   "puuid":  "6283bbf23be94c6f86078b78d2dd7780",
+                   "package":  "SOT-23-8_L3.0-W1.7-P0.65-LS2.8-BR",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "1",
+                                          "name":  "IN+"
+                                      },
+                                      {
+                                          "num":  "2",
+                                          "name":  "IN-"
+                                      },
+                                      {
+                                          "num":  "3",
+                                          "name":  "GND"
+                                      },
+                                      {
+                                          "num":  "4",
+                                          "name":  "VS"
+                                      },
+                                      {
+                                          "num":  "5",
+                                          "name":  "SCL"
+                                      },
+                                      {
+                                          "num":  "6",
+                                          "name":  "SDA"
+                                      },
+                                      {
+                                          "num":  "7",
+                                          "name":  "A0"
+                                      },
+                                      {
+                                          "num":  "8",
+                                          "name":  "A1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "1",
+                                   "2",
+                                   "3",
+                                   "4",
+                                   "8",
+                                   "7",
+                                   "6",
+                                   "5"
+                               ]
+               },
+    "C23162":  {
+                   "lcsc":  "C23162",
+                   "title":  "0603WAF4701T5E",
+                   "uuid":  "0e9af40e10eb0954509ee99672d67d03",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C701341":  {
+                    "lcsc":  "C701341",
+                    "title":  "ESP32-WROOM-32E(4MB)",
+                    "uuid":  "1849596118e44adeab19582cd80f3a35",
+                    "puuid":  "febebcac3bf6481f9b9f64b8a412bfb8",
+                    "package":  "WIFI-SMD_ESP32-WROOM-32E",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "GND"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "3V3"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "EN"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "SENSOR_VP"
+                                       },
+                                       {
+                                           "num":  "5",
+                                           "name":  "SENSOR_VN"
+                                       },
+                                       {
+                                           "num":  "6",
+                                           "name":  "IO34"
+                                       },
+                                       {
+                                           "num":  "7",
+                                           "name":  "IO35"
+                                       },
+                                       {
+                                           "num":  "8",
+                                           "name":  "IO32"
+                                       },
+                                       {
+                                           "num":  "9",
+                                           "name":  "IO33"
+                                       },
+                                       {
+                                           "num":  "10",
+                                           "name":  "IO25"
+                                       },
+                                       {
+                                           "num":  "11",
+                                           "name":  "IO26"
+                                       },
+                                       {
+                                           "num":  "12",
+                                           "name":  "IO27"
+                                       },
+                                       {
+                                           "num":  "13",
+                                           "name":  "IO14"
+                                       },
+                                       {
+                                           "num":  "14",
+                                           "name":  "IO12"
+                                       },
+                                       {
+                                           "num":  "15",
+                                           "name":  "GND"
+                                       },
+                                       {
+                                           "num":  "16",
+                                           "name":  "IO13"
+                                       },
+                                       {
+                                           "num":  "17",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "18",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "19",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "20",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "21",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "22",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "23",
+                                           "name":  "IO15"
+                                       },
+                                       {
+                                           "num":  "24",
+                                           "name":  "IO2"
+                                       },
+                                       {
+                                           "num":  "25",
+                                           "name":  "IO0"
+                                       },
+                                       {
+                                           "num":  "26",
+                                           "name":  "IO4"
+                                       },
+                                       {
+                                           "num":  "27",
+                                           "name":  "IO16"
+                                       },
+                                       {
+                                           "num":  "28",
+                                           "name":  "IO17"
+                                       },
+                                       {
+                                           "num":  "29",
+                                           "name":  "IO5"
+                                       },
+                                       {
+                                           "num":  "30",
+                                           "name":  "IO18"
+                                       },
+                                       {
+                                           "num":  "31",
+                                           "name":  "IO19"
+                                       },
+                                       {
+                                           "num":  "32",
+                                           "name":  "NC"
+                                       },
+                                       {
+                                           "num":  "33",
+                                           "name":  "IO21"
+                                       },
+                                       {
+                                           "num":  "34",
+                                           "name":  "RXD0"
+                                       },
+                                       {
+                                           "num":  "35",
+                                           "name":  "TXD0"
+                                       },
+                                       {
+                                           "num":  "36",
+                                           "name":  "IO22"
+                                       },
+                                       {
+                                           "num":  "37",
+                                           "name":  "IO23"
+                                       },
+                                       {
+                                           "num":  "38",
+                                           "name":  "GND"
+                                       },
+                                       {
+                                           "num":  "39",
+                                           "name":  "GND"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4",
+                                    "5",
+                                    "6",
+                                    "7",
+                                    "8",
+                                    "9",
+                                    "10",
+                                    "11",
+                                    "12",
+                                    "13",
+                                    "14",
+                                    "15",
+                                    "16",
+                                    "17",
+                                    "18",
+                                    "19",
+                                    "20",
+                                    "21",
+                                    "22",
+                                    "23",
+                                    "24",
+                                    "25",
+                                    "26",
+                                    "27",
+                                    "28",
+                                    "29",
+                                    "30",
+                                    "31",
+                                    "32",
+                                    "33",
+                                    "34",
+                                    "35",
+                                    "36",
+                                    "37",
+                                    "38",
+                                    "39"
+                                ]
+                },
+    "C15849":  {
+                   "lcsc":  "C15849",
+                   "title":  "CL10A105KB8NNNC",
+                   "uuid":  "637415f70eb949abfaeba2abe658ee9b",
+                   "puuid":  "f8151fdc728a41ebbc304e11d39e5437",
+                   "package":  "C0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C492401":  {
+                    "lcsc":  "C492401",
+                    "title":  "PZ254V-11-02P",
+                    "uuid":  "6107490819734af0acd77bc02316fe34",
+                    "puuid":  "e6b180e1316a4d0690f78b72797504c2",
+                    "package":  "HDR-TH_2P-P2.54-V-M",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2"
+                                ]
+                },
+    "C492403":  {
+                    "lcsc":  "C492403",
+                    "title":  "PZ254V-11-04P",
+                    "uuid":  "6f4f9c0e1e234296afbc9c06025f2007",
+                    "puuid":  "89f5280378144b629de4998ef974b6b8",
+                    "package":  "HDR-TH_4P-P2.54-V-M",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "3"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "4"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4"
+                                ]
+                },
+    "C492405":  {
+                    "lcsc":  "C492405",
+                    "title":  "PZ254V-11-06P",
+                    "uuid":  "164204279b99467c92ec1f2bda84627d",
+                    "puuid":  "933d9fe8bedd4aa8bbbeea7cea7bf85a",
+                    "package":  "HDR-TH_6P-P2.54-V-M",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "3"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "4"
+                                       },
+                                       {
+                                           "num":  "5",
+                                           "name":  "5"
+                                       },
+                                       {
+                                           "num":  "6",
+                                           "name":  "6"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4",
+                                    "5",
+                                    "6"
+                                ]
+                },
+    "C492413":  {
+                    "lcsc":  "C492413",
+                    "title":  "PZ254R-11-05P",
+                    "uuid":  "ae3e24c28ca143bc91a2fc82ed2c7182",
+                    "puuid":  "5c301a85a0ca48788163bb49cd726d72",
+                    "package":  "HDR-TH_5P-P2.54-H-M-W10.4",
+                    "symbolPins":  [
+                                       {
+                                           "num":  "1",
+                                           "name":  "1"
+                                       },
+                                       {
+                                           "num":  "2",
+                                           "name":  "2"
+                                       },
+                                       {
+                                           "num":  "3",
+                                           "name":  "3"
+                                       },
+                                       {
+                                           "num":  "4",
+                                           "name":  "4"
+                                       },
+                                       {
+                                           "num":  "5",
+                                           "name":  "5"
+                                       }
+                                   ],
+                    "padNums":  [
+                                    "1",
+                                    "2",
+                                    "3",
+                                    "4",
+                                    "5"
+                                ]
+                },
+    "C23138":  {
+                   "lcsc":  "C23138",
+                   "title":  "0603WAF3300T5E",
+                   "uuid":  "eb1e04488991d3e67297eef9f4b1e99a",
+                   "puuid":  "398691f1f785460098bbe5ee6590333c",
+                   "package":  "R0603",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C3008368":  {
+                     "lcsc":  "C3008368",
+                     "title":  "PC817C_C3008368",
+                     "uuid":  "ca4c8136769241f1af8d524b44dfd4fb",
+                     "puuid":  "2b9b6f2a35734a199ff1482393809390",
+                     "package":  "DIP-4_L4.6-W6.5-P2.54-LS7.6-BL",
+                     "symbolPins":  [
+                                        {
+                                            "num":  "4",
+                                            "name":  "COL"
+                                        },
+                                        {
+                                            "num":  "3",
+                                            "name":  "EM"
+                                        },
+                                        {
+                                            "num":  "2",
+                                            "name":  "CAT"
+                                        },
+                                        {
+                                            "num":  "1",
+                                            "name":  "AN"
+                                        }
+                                    ],
+                     "padNums":  [
+                                     "1",
+                                     "2",
+                                     "4",
+                                     "3"
+                                 ]
+                 },
+    "C25334":  {
+                   "lcsc":  "C25334",
+                   "title":  "1206W4F100LT5E",
+                   "uuid":  "81fba79877f15784bde237e45a146ac7",
+                   "puuid":  "8e9b1be4bcb6420dbd1d09bf04b02792",
+                   "package":  "R1206",
+                   "symbolPins":  [
+                                      {
+                                          "num":  "2",
+                                          "name":  "2"
+                                      },
+                                      {
+                                          "num":  "1",
+                                          "name":  "1"
+                                      }
+                                  ],
+                   "padNums":  [
+                                   "2",
+                                   "1"
+                               ]
+               },
+    "C2826664":  {
+                     "lcsc":  "C2826664",
+                     "title":  "CD54-220M",
+                     "uuid":  "5ab3f4660d2d43eaa38fd519217d45d3",
+                     "puuid":  "b8f382af9ffa49298291ad3b54ad49dc",
+                     "package":  "IND-SMD_L5.8-W5.2_CD54",
+                     "symbolPins":  [
+                                        {
+                                            "num":  "2",
+                                            "name":  "2"
+                                        },
+                                        {
+                                            "num":  "1",
+                                            "name":  "1"
+                                        }
+                                    ],
+                     "padNums":  [
+                                     "1",
+                                     "2"
+                                 ]
+                 },
+    "C2907128":  {
+                     "lcsc":  "C2907128",
+                     "title":  "FRC0603J223 TS",
+                     "uuid":  "29fd706a5d7b40229e3823c45d05da80",
+                     "puuid":  "398691f1f785460098bbe5ee6590333c",
+                     "package":  "R0603",
+                     "symbolPins":  [
+                                        {
+                                            "num":  "2",
+                                            "name":  "2"
+                                        },
+                                        {
+                                            "num":  "1",
+                                            "name":  "1"
+                                        }
+                                    ],
+                     "padNums":  [
+                                     "2",
+                                     "1"
+                                 ]
+                 },
+    "C2907162":  {
+                     "lcsc":  "C2907162",
+                     "title":  "FRC0603J302 TS",
+                     "uuid":  "b9d09b05393446a6b8a824e7b917f587",
+                     "puuid":  "398691f1f785460098bbe5ee6590333c",
+                     "package":  "R0603",
+                     "symbolPins":  [
+                                        {
+                                            "num":  "2",
+                                            "name":  "2"
+                                        },
+                                        {
+                                            "num":  "1",
+                                            "name":  "1"
+                                        }
+                                    ],
+                     "padNums":  [
+                                     "2",
+                                     "1"
+                                 ]
+                 },
+    "C2897377":  {
+                     "lcsc":  "C2897377",
+                     "title":  "PM254-1-14-Z-8.5",
+                     "uuid":  "769a3e9e549e4deb9102d059e9deb0c0",
+                     "puuid":  "1f2cc5db1d57405bb463704e341f5b3e",
+                     "package":  "HDR-TH_14P-P2.54-V-F-1",
+                     "symbolPins":  [
+                                        {
+                                            "num":  "1",
+                                            "name":  "1"
+                                        },
+                                        {
+                                            "num":  "2",
+                                            "name":  "2"
+                                        },
+                                        {
+                                            "num":  "3",
+                                            "name":  "3"
+                                        },
+                                        {
+                                            "num":  "4",
+                                            "name":  "4"
+                                        },
+                                        {
+                                            "num":  "5",
+                                            "name":  "5"
+                                        },
+                                        {
+                                            "num":  "6",
+                                            "name":  "6"
+                                        },
+                                        {
+                                            "num":  "7",
+                                            "name":  "7"
+                                        },
+                                        {
+                                            "num":  "8",
+                                            "name":  "8"
+                                        },
+                                        {
+                                            "num":  "9",
+                                            "name":  "9"
+                                        },
+                                        {
+                                            "num":  "10",
+                                            "name":  "10"
+                                        },
+                                        {
+                                            "num":  "11",
+                                            "name":  "11"
+                                        },
+                                        {
+                                            "num":  "12",
+                                            "name":  "12"
+                                        },
+                                        {
+                                            "num":  "13",
+                                            "name":  "13"
+                                        },
+                                        {
+                                            "num":  "14",
+                                            "name":  "14"
+                                        }
+                                    ],
+                     "padNums":  [
+                                     "14",
+                                     "13",
+                                     "12",
+                                     "11",
+                                     "10",
+                                     "9",
+                                     "8",
+                                     "7",
+                                     "6",
+                                     "5",
+                                     "4",
+                                     "3",
+                                     "2",
+                                     "1"
+                                 ]
+                 }
+}
