@@ -37,7 +37,10 @@ Kart üzerindeki `J4` 14-pin soketine takılan **ILI9341 2.4" TFT + XPT2046 doku
 ## Donanım & PCB Görselleri (Rev 3.0)
 
 ### EasyEDA 3D PCB Görünümü (`82 × 54 mm`, 2 Katmanlı FR4)
-![EasyEDA 3D PCB Görünümü](./docs/pcb_3d_easyeda_v3.jpg)
+![EasyEDA 3D PCB Görünümü](./docs/pcb_3d_easyeda_v3.png)
+
+### EasyEDA 2D Yönlendirilmiş PCB & Ortak GND Dökümü
+![EasyEDA 2D PCB Görünümü](./docs/pcb_2d_easyeda_v3.png)
 
 ### PCB Yerleşim Kat Planı & Güç Akış Mimarisi
 ![PCB Kat Planı Rev 3.0](./pcb_floorplan_v3.svg)
@@ -88,7 +91,7 @@ Kart üzerindeki `J4` 14-pin soketine takılan **ILI9341 2.4" TFT + XPT2046 doku
 
 | Dosya / Klasör | Açıklama |
 | :--- | :--- |
-| [`Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip`](./Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip) | **Üretime hazır Gerber paketi** (JLCPCB, PCBWay veya yerel PCB üreticilerine doğrudan yüklenebilir) |
+| [`Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip`](./Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip) | **Üretime hazır Gerber paketi** ([Robotistan PCB Servisi](https://www.robotistan.com/pcb-servisi), JLCPCB veya PCBWay'e doğrudan yüklenebilir) |
 | [`PCB_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.json`](./PCB_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.json) | EasyEDA Standard'dan dışa aktarılmış son yönlendirilmiş PCB dosyası |
 | [`SCH_esp32-ld2450-radar_2026-12-06.json`](./SCH_esp32-ld2450-radar_2026-12-06.json) | EasyEDA Standard'dan dışa aktarılmış son şematik dosyası |
 | [`BOM_JLCPCB.csv`](./BOM_JLCPCB.csv) | 35 kalemlik (toplam 60 bileşen) LCSC kodlu malzeme listesi (BOM) |
@@ -98,8 +101,13 @@ Kart üzerindeki `J4` 14-pin soketine takılan **ILI9341 2.4" TFT + XPT2046 doku
 | [`firmware/`](./firmware/) | Yakında eklenecek ESP32 yazılımı için yer tutucu klasör |
 
 ### PCB Siparişi / EasyEDA'da Açma
-1. Doğrudan baskı için [`Gerber_..._2026-12-06.zip`](./Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip) arşivini **JLCPCB / PCBWay** üzerine yüklemeniz yeterlidir (`2 Layer`, `1.6 mm` kalınlık, `82 × 54 mm`).
-2. Devreyi düzenlemek için [EasyEDA Standard](https://easyeda.com/editor) üzerinde **Dosya → Aç → EasyEDA...** adımıyla `SCH_...json` ve `PCB_...json` dosyalarını içe aktarabilirsiniz.
+
+> **🇹🇷 Türkiye'den Kolay PCB Baskı Siparişi (Robotistan PCB Servisi):**  
+> Yurt dışı kargo ve gümrük süreçleriyle uğraşmadan doğrudan **[Robotistan PCB Servisi (robotistan.com/pcb-servisi)](https://www.robotistan.com/pcb-servisi)** üzerinden kolayca PCB üretimi siparişi verebilirsiniz. Depodaki [`Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip`](./Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip) dosyasını doğrudan yüklemeniz yeterlidir (**2 Katman**, **1.6 mm** kalınlık, **82 × 54 mm**).
+
+1. **Yerel Sipariş (Önerilen):** [`Gerber_..._2026-12-06.zip`](./Gerber_esp32-ld2450-radar_esp32_radar_bell_ups_pcb_easyeda_2026-12-06.zip) arşivini **[Robotistan PCB Servisi](https://www.robotistan.com/pcb-servisi)** sayfasına yükleyip adet ve lehim maskesi rengini seçerek sipariş oluşturabilirsiniz.
+2. **Yurt Dışı Alternatif:** Aynı Gerber arşivi **JLCPCB** ve **PCBWay** ile de tam uyumludur (`2 Layer`, `1.6 mm`, `82 × 54 mm`).
+3. **EasyEDA'da Düzenleme:** Devreyi özelleştirmek için [EasyEDA Standard](https://easyeda.com/editor) üzerinde **Dosya → Aç → EasyEDA...** adımıyla `SCH_...json` ve `PCB_...json` dosyalarını içe aktarabilirsiniz.
 
 ---
 
