@@ -18,5 +18,10 @@
 - **Kesintisiz UPS (`D3 B5819W` + `Q2 AO3401A`):** 5V kesilince gecikmesiz pile geçer; `VBUS_SENSE` (`IO34`) kesintiyi ESP32'ye bildirir.
 - **3.3V Regülasyon:** `U3 (AP2112K-3.3)` LDO + `Q3 (AO3401A)` ekran arka ışık kesici (`IO26`).
 
+## EasyEDA Standard PCB Dosyası (`esp32_radar_bell_ups_pcb_easyeda.json`)
+1. **EasyEDA Standard** (`https://easyeda.com/editor`) → `Dosya` → `Aç` → `EasyEDA...` → [`esp32_radar_bell_ups_pcb_easyeda.json`](./esp32_radar_bell_ups_pcb_easyeda.json) → `Dosya İçe Aktar`.
+2. **Otomatik Yönlendir:** `Yönlendir` → `Otomatik Yönlendir` (güç yolları `VBUS_5V, VBAT, VSYS, 5V_RADAR, 3V3` için `0.6–0.8 mm`, sinyal için `0.25 mm`).
+3. **Ortak GND Dökümü:** **`Shift + B`** tuşuna bas (Üst ve Alt katman ortak `GND` bakır alanları otomatik doldurulur; `ESP32` anten altı `RF Keepout` alanı hariç tutulmuştur).
+
 ---
 *Kaynak / Atıf:* Bileşen paket ve pin referansları **JLCEDA/EasyEDA Official Library** (`https://lceda.cn/`, `https://easyeda.com`) standartlarıyla uyumludur.
