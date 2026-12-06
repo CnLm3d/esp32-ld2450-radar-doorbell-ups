@@ -28,7 +28,7 @@ function escXml(s) {
 
 // Sections (5 framed schematic blocks on 2200x1450 grid)
 const SECTIONS = [
-  { x: 20, y: 20, w: 720, h: 720, title: '1. USB-C 5V + TP4056 SARJ + DW01A/FS8205A KORUMA + UPS POWER-PATH' },
+  { x: 20, y: 20, w: 720, h: 720, title: '1. 5V KLEMENS GIRIS + TP4056 SARJ + DW01A/FS8205A KORUMA + UPS POWER-PATH' },
   { x: 20, y: 760, w: 720, h: 660, title: '2. 3.3V LDO (AP2112K) + 5V RADAR BOOST (TPS61023) + VBUS SENSE' },
   { x: 760, y: 980, w: 580, h: 440, title: '3. MAX17048 I2C PIL YUZDESI (FUEL GAUGE)' },
   { x: 760, y: 20, w: 580, h: 940, title: '4. ESP32-WROOM-32E MODUL + RESET/BOOT + 6-PIN PROG' },
@@ -163,27 +163,17 @@ function buildCircuit() {
   const C = [];
 
   // =========================================================================
-  // SECTION 1: USB-C + TP4056 + DW01A/FS8205A + UPS POWER-PATH (x:20..740, y:20..740)
+  // SECTION 1: 5V KLEMENS + TP4056 + DW01A/FS8205A + UPS POWER-PATH (x:20..740, y:20..740)
   // =========================================================================
   C.push(makeIC({
-    des: 'J1', val: 'TYPE-C-31-M-12', pkg: 'USB-C_SMD-TYPE-C-31-M-12_1', lcsc: 'C165948',
-    kind: 'CONN', x: 70, y: 70, w: 130, h: 200,
+    des: 'J1', val: 'KF301-5.0-2P (5V GIRIS)', pkg: 'CONN-TH_2P-P5.00_KF301-5.0-2P', lcsc: 'C474881',
+    kind: 'CONN', x: 70, y: 100, w: 150, h: 70,
     right: [
-      { num: 'A4B9', name: 'VBUS', net: 'VBUS_5V' },
-      { num: 'B4A9', name: 'VBUS', net: 'VBUS_5V' },
-      { num: 'A5', name: 'CC1', net: 'USB_CC1' },
-      { num: 'B5', name: 'CC2', net: 'USB_CC2' },
-      { num: 'A1B12', name: 'GND', net: 'GND' },
-      { num: 'B1A12', name: 'GND', net: 'GND' },
-      { num: '1', name: 'EH1', net: 'GND' },
-      { num: '2', name: 'EH2', net: 'GND' },
-      { num: '3', name: 'EH3', net: 'GND' },
-      { num: '4', name: 'EH4', net: 'GND' },
+      { num: '1', name: '+5V', net: 'VBUS_5V' },
+      { num: '2', name: 'GND', net: 'GND' },
     ],
   }));
 
-  C.push(makeResH('R1', '5.1k', 'R0603', 'C23186', 290, 100, 'USB_CC1', 'GND'));
-  C.push(makeResH('R2', '5.1k', 'R0603', 'C23186', 290, 140, 'USB_CC2', 'GND'));
   C.push(makeCapV('C1', '10uF', 'C0805', 'C15850', 290, 200, 'VBUS_5V', 'GND'));
 
   // TP4056
@@ -406,8 +396,8 @@ function buildCircuit() {
     left: [
       { num: '1', name: '3V3', net: '3V3' },
       { num: '2', name: 'GND', net: 'GND' },
-      { num: '3', name: 'TXD', net: 'UART_TX' },
-      { num: '4', name: 'RXD', net: 'UART_RX' },
+      { num: '3', name: 'TX', net: 'UART_TX' },
+      { num: '4', name: 'RX', net: 'UART_RX' },
       { num: '5', name: 'EN', net: 'ESP_EN' },
       { num: '6', name: 'IO0', net: 'ESP_IO0' },
     ],
@@ -420,15 +410,15 @@ function buildCircuit() {
     des: 'J4', val: 'ILI9341 2.4" + XPT2046 (14P)', pkg: 'HDR-TH_14P-P2.54-V-1X14', lcsc: 'C124387',
     kind: 'CONN', x: 1520, y: 70, w: 180, h: 300,
     left: [
-      { num: '1', name: 'VCC(3V3)', net: '3V3' },
+      { num: '1', name: 'VCC', net: '3V3' },
       { num: '2', name: 'GND', net: 'GND' },
-      { num: '3', name: 'TFT_CS', net: 'TFT_CS' },
-      { num: '4', name: 'TFT_RST', net: 'TFT_RST' },
-      { num: '5', name: 'TFT_DC', net: 'TFT_DC' },
-      { num: '6', name: 'SDI(MOSI)', net: 'SPI_MOSI' },
+      { num: '3', name: 'CS', net: 'TFT_CS' },
+      { num: '4', name: 'RST', net: 'TFT_RST' },
+      { num: '5', name: 'DC', net: 'TFT_DC' },
+      { num: '6', name: 'MOSI', net: 'SPI_MOSI' },
       { num: '7', name: 'SCK', net: 'SPI_SCK' },
-      { num: '8', name: 'LED_BL', net: 'TFT_LED_SW' },
-      { num: '9', name: 'SDO(MISO)', net: 'SPI_MISO' },
+      { num: '8', name: 'LED', net: 'TFT_LED_SW' },
+      { num: '9', name: 'MISO', net: 'SPI_MISO' },
       { num: '10', name: 'T_CLK', net: 'SPI_SCK' },
       { num: '11', name: 'T_CS', net: 'TOUCH_CS' },
       { num: '12', name: 'T_DIN', net: 'SPI_MOSI' },
@@ -485,8 +475,8 @@ function buildCircuit() {
     des: 'J6', val: 'KF301-5.0-2P (ZIL VERİCİ)', pkg: 'CONN-TH_2P-P5.00_KF301-5.0-2P', lcsc: 'C474881',
     kind: 'CONN', x: 1900, y: 950, w: 170, h: 70,
     left: [
-      { num: '1', name: 'BTN_A', net: 'BELL_OUT1' },
-      { num: '2', name: 'BTN_B', net: 'BELL_OUT2' },
+      { num: '1', name: 'ZIL1', net: 'BELL_OUT1' },
+      { num: '2', name: 'ZIL2', net: 'BELL_OUT2' },
     ],
   }));
 
@@ -708,7 +698,7 @@ function buildSVG(components) {
   // Title Block
   parts.push(`<rect x="1360" y="1290" width="800" height="110" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>`);
   parts.push(`<text x="1376" y="1320" font-size="16" font-weight="700" fill="#0f172a">ESP32-WROOM-32E + LD2450 + ILI9341 + 1S Li-Ion UPS + MAX17048 + TLP222A</text>`);
-  parts.push(`<text x="1376" y="1346" font-size="12" fill="#334155">Rev 1.0 | Tek 18650 UPS (B5819W + AO3401A) | TPS61023 5V Boost | AP2112K-3.3 LDO | Kuru Kontak Kablosuz Zil</text>`);
+  parts.push(`<text x="1376" y="1346" font-size="12" fill="#334155">Rev 2.0 | 5V Klemens Giris (USB-C Yok) | TX/RX Prog | Tek 18650 UPS | TPS61023 5V | AP2112K 3.3V | MAX17048 | TLP222A</text>`);
   parts.push(`<text x="1376" y="1370" font-size="11" fill="#64748b">EasyEDA Standard Import: esp32_radar_bell_ups_easyeda.json | JLCEDA/EasyEDA Official Library Uyumlu</text>`);
 
   // Section frames

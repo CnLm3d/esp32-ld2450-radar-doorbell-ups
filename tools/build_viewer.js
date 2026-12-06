@@ -75,7 +75,7 @@ const html = `<!DOCTYPE html>
     <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2">
       <div>
         <div class="text-sm font-semibold">ESP32-WROOM-32E + LD2450 + ILI9341 + 1S Li-Ion UPS + MAX17048 + TLP222A</div>
-        <div class="text-xs text-[var(--muted-foreground)]">ERC: PASS (63 bileşen, 53 net, 215 pin) • EasyEDA Standard v6.5</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Rev 2.0 • ERC: PASS (61 bileşen, 51 net, 203 pin) • USB-C Yok / 5V Klemens • EasyEDA Standard v6.5</div>
       </div>
       <div class="flex items-center gap-1.5 text-xs">
         <button id="tabSch" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Şematik</button>
