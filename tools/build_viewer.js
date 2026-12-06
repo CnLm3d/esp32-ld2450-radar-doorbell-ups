@@ -20,25 +20,25 @@ const bom = bomLines.map((l) => {
 const pins = [
   ['GPIO4', 'TFT_RST', 'J4.4 (ILI9341 RST)'],
   ['GPIO5', 'TFT_CS', 'J4.3 (ILI9341 CS + 10k PU)'],
-  ['GPIO13', 'RADAR_5V_EN', 'U4.2 (TPS61023 EN + 100k PU)'],
+  ['GPIO13', 'RADAR_5V_EN', 'U4.4 (MT3608 EN + 100k PU)'],
   ['GPIO14', 'TOUCH_CS', 'J4.11 (XPT2046 CS + 10k PU)'],
   ['GPIO16', 'LD2450_TX', 'J5.3 (Radar TX -> ESP RX2)'],
   ['GPIO17', 'LD2450_RX', 'J5.4 (ESP TX2 -> Radar RX)'],
   ['GPIO18', 'SPI_SCK', 'J4.7 & J4.10 (TFT + Touch CLK)'],
   ['GPIO19', 'SPI_MISO', 'J4.9 & J4.13 (TFT + Touch DO)'],
-  ['GPIO21', 'I2C_SDA', 'U5.8 (MAX17048 SDA + 4.7k PU)'],
-  ['GPIO22', 'I2C_SCL', 'U5.7 (MAX17048 SCL + 4.7k PU)'],
+  ['GPIO21', 'I2C_SDA', 'U5.6 (INA219 SDA + 4.7k PU)'],
+  ['GPIO22', 'I2C_SCL', 'U5.5 (INA219 SCL + 4.7k PU)'],
   ['GPIO23', 'SPI_MOSI', 'J4.6 & J4.12 (TFT + Touch DIN)'],
-  ['GPIO25', 'BELL_TRIG', 'U7.1 (TLP222A 330R -> J6 ZİL)'],
+  ['GPIO25', 'BELL_TRIG', 'U7.1 (PC817C 330R -> J6 ZİL+/ZİL-)'],
   ['GPIO26', 'TFT_BL_CTRL', 'Q3.1 (AO3401A Gate -> J4.8 LED)'],
   ['GPIO27', 'TFT_DC', 'J4.5 (ILI9341 DC/RS)'],
   ['GPIO32', 'TOUCH_IRQ', 'J4.14 (XPT2046 IRQ)'],
-  ['GPIO33', 'BAT_ALRT', 'U5.5 (MAX17048 ALRT# + 10k PU)'],
+  ['GPIO33', 'NC', 'Serbest (INA219 kesme pini yok)'],
   ['GPIO34', 'VBUS_SENSE', 'R9/R10 100k/100k (5V Kesinti Alg.)'],
   ['GPIO35', 'CHG_STAT', 'U2.7 (TP4056 CHRG# - 3.3V LED)'],
   ['GPIO36/VP', 'DOOR_SW', 'J7.1 (Opsiyonel Kapı Kontak)'],
   ['TXD0 / RXD0', 'UART0', 'J3.3 / J3.4 (6-Pin Prog Header)'],
-  ['EN / IO0', 'BOOT/RST', 'SW1/SW2 + J3.5/J3.6'],
+  ['EN / IO0', 'BOOT/RST', 'J3.5 / J3.6 (Düğmesiz Header)'],
 ];
 
 const bomRows = bom.map((r) => (
@@ -74,8 +74,8 @@ const html = `<!DOCTYPE html>
   <div class="max-w-7xl mx-auto space-y-3">
     <div class="flex flex-wrap items-center justify-between gap-2 bg-[var(--card)] border border-[var(--border)] rounded-lg px-3 py-2">
       <div>
-        <div class="text-sm font-semibold">ESP32-WROOM-32E + LD2450 + ILI9341 + 1S Li-Ion UPS + MAX17048 + TLP222A</div>
-        <div class="text-xs text-[var(--muted-foreground)]">Rev 2.0 • ERC: PASS (61 bileşen, 51 net, 203 pin) • USB-C Yok / 5V Klemens • EasyEDA Standard v6.5</div>
+        <div class="text-sm font-semibold">ESP32-WROOM-32E + LD2450 + ILI9341 + 1S Li-Ion UPS + INA219 + PC817C</div>
+        <div class="text-xs text-[var(--muted-foreground)]">Rev 3.0 TR Stoklu SMD • ERC: PASS (60 bileşen, 53 net, 202 pin) • EasyEDA Standard v6.5</div>
       </div>
       <div class="flex items-center gap-1.5 text-xs">
         <button id="tabSch" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">Şematik</button>

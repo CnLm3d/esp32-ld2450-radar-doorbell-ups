@@ -28,11 +28,11 @@ function escXml(s) {
 
 // Sections (5 framed schematic blocks on 2200x1450 grid)
 const SECTIONS = [
-  { x: 20, y: 20, w: 720, h: 720, title: '1. 5V KLEMENS GIRIS + TP4056 SARJ + DW01A/FS8205A KORUMA + UPS POWER-PATH' },
-  { x: 20, y: 760, w: 720, h: 660, title: '2. 3.3V LDO (AP2112K) + 5V RADAR BOOST (TPS61023) + VBUS SENSE' },
-  { x: 760, y: 980, w: 580, h: 440, title: '3. MAX17048 I2C PIL YUZDESI (FUEL GAUGE)' },
-  { x: 760, y: 20, w: 580, h: 940, title: '4. ESP32-WROOM-32E MODUL + RESET/BOOT + 6-PIN PROG' },
-  { x: 1360, y: 20, w: 820, h: 1400, title: '5. ILI9341 14-PIN EKRAN + BL SWITCH + LD2450 4-PIN + TLP222A ZIL + KAPI KONTAK' },
+  { x: 20, y: 20, w: 720, h: 720, title: '1. 5V KLEMENS GIRIS + TP4056 SARJ + DW01-HT/FL8205 KORUMA + UPS POWER-PATH' },
+  { x: 20, y: 760, w: 720, h: 660, title: '2. 3.3V LDO (AP2112K) + 5V RADAR BOOST (MT3608+SS34) + VBUS SENSE' },
+  { x: 760, y: 980, w: 580, h: 440, title: '3. INA219 I2C PIL VOLTAJ & AKIM OLCEGI (SOT-23-8)' },
+  { x: 760, y: 20, w: 580, h: 940, title: '4. ESP32-WROOM-32E MODUL + 6-PIN PROG (EN/IO0)' },
+  { x: 1360, y: 20, w: 820, h: 1400, title: '5. ILI9341 14-PIN EKRAN + BL SWITCH + LD2450 4-PIN + PC817C ZIL + KAPI KONTAK' },
 ];
 
 /**
@@ -205,12 +205,12 @@ function buildCircuit() {
   C.push(makeResH('R7', '1k', 'R0603', 'C21190', 600, 180, '3V3', 'LED_STD_A'));
   C.push(makeTwoPinH('D2', 'LED-GRN', 'LED0603-RD', 'C72043', 670, 180, 'LED_STD_A', 'STDBY_LED', 'A', 'K', 'LED'));
 
-  // Battery connector J2 + DW01A + FS8205A Protection
+  // Battery connector J2 + DW01-HT + FL8205 (TSSOP-8) Protection
   C.push(makeIC({
     des: 'J2', val: 'PH2.0-2P (18650)', pkg: 'CONN-SMD_2P-P2.00_S2B-PH-SM4-TB', lcsc: 'C295747',
     kind: 'CONN', x: 70, y: 340, w: 120, h: 70,
     right: [
-      { num: '1', name: 'B+', net: 'VBAT' },
+      { num: '1', name: 'B+', net: 'VBAT_CELL' },
       { num: '2', name: 'B-', net: 'BAT_N' },
     ],
   }));
@@ -219,7 +219,7 @@ function buildCircuit() {
   C.push(makeCapV('C2', '100nF', 'C0603', 'C14663', 260, 410, 'DW01_VCC', 'BAT_N'));
 
   C.push(makeIC({
-    des: 'U1', val: 'DW01A', pkg: 'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL', lcsc: 'C351410',
+    des: 'U1', val: 'DW01-HT', pkg: 'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL', lcsc: 'C351410',
     x: 360, y: 330, w: 110, h: 90,
     left: [
       { num: '5', name: 'VCC', net: 'DW01_VCC' },
@@ -233,20 +233,22 @@ function buildCircuit() {
     ],
   }));
 
-  C.push(makeResH('R4', '1k', 'R0603', 'C21190', 540, 400, 'DW01_VM', 'GND'));
+  C.push(makeResH('R4', '1k', 'R0603', 'C21190', 540, 430, 'DW01_VM', 'GND'));
 
   C.push(makeIC({
-    des: 'Q1', val: 'FS8205A', pkg: 'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR', lcsc: 'C2830320',
-    kind: 'MOSFET', x: 560, y: 310, w: 110, h: 90,
+    des: 'Q1', val: 'FL8205 (TSSOP-8)', pkg: 'TSSOP-8_L3.0-W4.4-P0.65', lcsc: 'C16052',
+    kind: 'MOSFET', x: 560, y: 300, w: 110, h: 110,
     left: [
-      { num: '6', name: 'G1', net: 'DW01_OD' },
-      { num: '4', name: 'G2', net: 'DW01_OC' },
-      { num: '1', name: 'S1', net: 'BAT_N' },
+      { num: '4', name: 'G1', net: 'DW01_OD' },
+      { num: '5', name: 'G2', net: 'DW01_OC' },
+      { num: '2', name: 'S1A', net: 'BAT_N' },
+      { num: '3', name: 'S1B', net: 'BAT_N' },
     ],
     right: [
-      { num: '3', name: 'S2', net: 'GND' },
-      { num: '2', name: 'D12A', net: 'FS_DRAIN' },
-      { num: '5', name: 'D12B', net: 'FS_DRAIN' },
+      { num: '6', name: 'S2A', net: 'GND' },
+      { num: '7', name: 'S2B', net: 'GND' },
+      { num: '1', name: 'D1', net: 'FS_DRAIN' },
+      { num: '8', name: 'D2', net: 'FS_DRAIN' },
     ],
   }));
 
@@ -282,56 +284,57 @@ function buildCircuit() {
   C.push(makeResV('R10', '100k', 'R0603', 'C25803', 640, 850, 'VBUS_SENSE', 'GND'));
   C.push(makeCapV('C7', '100nF', 'C0603', 'C14663', 690, 850, 'VBUS_SENSE', 'GND'));
 
-  // TPS61023 5V Radar Boost
-  C.push(makeCapV('C11', '10uF', 'C0805', 'C15850', 70, 1070, 'VSYS', 'GND'));
-  C.push(makeTwoPinH('L1', '2.2uH', 'IND-SMD_L4.4-W4.2', 'C408335', 140, 1060, 'VSYS', 'BOOST_SW', '1', '2', 'IND'));
+  // MT3608 5V Radar Boost (MT3608 + 22uH + SS34 + 2x 22uF donor module compatible)
+  C.push(makeCapV('C11', '22uF', 'C0805', 'C45783', 70, 1070, 'VSYS', 'GND'));
+  C.push(makeTwoPinH('L1', '22uH (MT3608 Modul)', 'IND-SMD_CD54_5.8x5.2', 'C167222', 140, 1060, 'VSYS', 'BOOST_SW', '1', '2', 'IND'));
   C.push(makeResH('R11', '100k', 'R0603', 'C25803', 140, 1140, '3V3', 'RADAR_5V_EN'));
 
   C.push(makeIC({
-    des: 'U4', val: 'TPS61023DRLR', pkg: 'SOT-563_L1.6-W1.2-P0.50-LS1.6-BR', lcsc: 'C919459',
-    x: 270, y: 1050, w: 140, h: 100,
+    des: 'U4', val: 'MT3608', pkg: 'SOT-23-6_L2.9-W1.6-P0.95-LS2.8-BL', lcsc: 'C84817',
+    x: 270, y: 1050, w: 130, h: 110,
     left: [
-      { num: '3', name: 'VIN', net: 'VSYS' },
-      { num: '5', name: 'SW', net: 'BOOST_SW' },
-      { num: '2', name: 'EN', net: 'RADAR_5V_EN' },
-      { num: '4', name: 'GND', net: 'GND' },
+      { num: '5', name: 'IN', net: 'VSYS' },
+      { num: '1', name: 'SW', net: 'BOOST_SW' },
+      { num: '4', name: 'EN', net: 'RADAR_5V_EN' },
+      { num: '2', name: 'GND', net: 'GND' },
     ],
     right: [
-      { num: '6', name: 'VOUT', net: '5V_RADAR' },
-      { num: '1', name: 'FB', net: 'BOOST_FB' },
+      { num: '3', name: 'FB', net: 'BOOST_FB' },
+      { num: '6', name: 'NC', net: 'NC_U4_6' },
     ],
   }));
 
-  C.push(makeResH('R12', '750k 1%', 'R0603', 'C23240', 480, 1110, '5V_RADAR', 'BOOST_FB'));
-  C.push(makeResV('R13', '100k 1%', 'R0603', 'C25803', 560, 1160, 'BOOST_FB', 'GND'));
-  C.push(makeCapV('C12', '22uF', 'C0805', 'C45783', 620, 1060, '5V_RADAR', 'GND'));
-  C.push(makeCapV('C13', '22uF', 'C0805', 'C45783', 680, 1060, '5V_RADAR', 'GND'));
+  C.push(makeTwoPinH('D4', 'SS34 (3A 40V)', 'SMA_DO-214AC', 'C8678', 470, 1050, 'BOOST_SW', '5V_RADAR', '+', '-', 'DIODE'));
+  C.push(makeResH('R12', '22k 1%', 'R0603', 'C25768', 470, 1120, '5V_RADAR', 'BOOST_FB'));
+  C.push(makeResV('R13', '3k 1%', 'R0603', 'C22977', 570, 1160, 'BOOST_FB', 'GND'));
+  C.push(makeCapV('C12', '22uF', 'C0805', 'C45783', 630, 1060, '5V_RADAR', 'GND'));
+  C.push(makeCapV('C13', '22uF', 'C0805', 'C45783', 690, 1060, '5V_RADAR', 'GND'));
 
   // =========================================================================
-  // SECTION 3: MAX17048 FUEL GAUGE (x:760..1340, y:980..1420)
+  // SECTION 3: INA219 BATTERY VOLTAGE & CURRENT MONITOR (x:760..1340, y:980..1420)
   // =========================================================================
+  C.push(makeResH('R24', '0.1R 1%', 'R1206', 'C25077', 810, 1050, 'VBAT_CELL', 'VBAT'));
+  C.push(makeCapV('C14', '100nF', 'C0603', 'C14663', 820, 1150, '3V3', 'GND'));
+
   C.push(makeIC({
-    des: 'U5', val: 'MAX17048G+T10', pkg: 'TDFN-8_L2.0-W2.0-P0.50-BL-EP1.2', lcsc: 'C2682616',
-    x: 930, y: 1050, w: 140, h: 120,
+    des: 'U5', val: 'INA219AIDCNR', pkg: 'SOT-23-8_L2.9-W1.6-P0.65-LS2.8-BL', lcsc: 'C87469',
+    x: 960, y: 1050, w: 140, h: 120,
     left: [
-      { num: '2', name: 'CELL', net: 'VBAT' },
-      { num: '3', name: 'VDD', net: 'VBAT' },
-      { num: '1', name: 'CTG', net: 'GND' },
-      { num: '4', name: 'GND', net: 'GND' },
-      { num: '9', name: 'EP', net: 'GND' },
+      { num: '1', name: 'IN+', net: 'VBAT_CELL' },
+      { num: '2', name: 'IN-', net: 'VBAT' },
+      { num: '4', name: 'VS', net: '3V3' },
+      { num: '3', name: 'GND', net: 'GND' },
     ],
     right: [
-      { num: '8', name: 'SDA', net: 'I2C_SDA' },
-      { num: '7', name: 'SCL', net: 'I2C_SCL' },
-      { num: '5', name: 'ALRT#', net: 'BAT_ALRT' },
-      { num: '6', name: 'QSTRT', net: 'GND' },
+      { num: '6', name: 'SDA', net: 'I2C_SDA' },
+      { num: '5', name: 'SCL', net: 'I2C_SCL' },
+      { num: '7', name: 'A0', net: 'GND' },
+      { num: '8', name: 'A1', net: 'GND' },
     ],
   }));
 
-  C.push(makeCapV('C14', '100nF', 'C0603', 'C14663', 820, 1080, 'VBAT', 'GND'));
-  C.push(makeResH('R16', '4.7k', 'R0603', 'C23162', 1170, 1050, '3V3', 'I2C_SDA'));
-  C.push(makeResH('R15', '4.7k', 'R0603', 'C23162', 1170, 1100, '3V3', 'I2C_SCL'));
-  C.push(makeResH('R14', '10k', 'R0603', 'C25804', 1170, 1150, '3V3', 'BAT_ALRT'));
+  C.push(makeResH('R16', '4.7k', 'R0603', 'C23162', 1190, 1050, '3V3', 'I2C_SDA'));
+  C.push(makeResH('R15', '4.7k', 'R0603', 'C23162', 1190, 1100, '3V3', 'I2C_SCL'));
 
   // =========================================================================
   // SECTION 4: ESP32-WROOM-32E MODULE + RESET/BOOT + 6-PIN PROG (x:760..1340, y:20..960)
@@ -348,7 +351,7 @@ function buildCircuit() {
       { num: '6', name: 'IO34', net: 'VBUS_SENSE' },
       { num: '7', name: 'IO35', net: 'CHG_STAT' },
       { num: '8', name: 'IO32', net: 'TOUCH_IRQ' },
-      { num: '9', name: 'IO33', net: 'BAT_ALRT' },
+      { num: '9', name: 'IO33', net: 'NC_U6_9' },
       { num: '10', name: 'IO25', net: 'BELL_TRIG' },
       { num: '11', name: 'IO26', net: 'TFT_BL_CTRL' },
       { num: '12', name: 'IO27', net: 'TFT_DC' },
@@ -380,14 +383,11 @@ function buildCircuit() {
   C.push(makeCapV('C15', '10uF', 'C0805', 'C15850', 810, 550, '3V3', 'GND'));
   C.push(makeCapV('C16', '100nF', 'C0603', 'C14663', 870, 550, '3V3', 'GND'));
 
-  // EN RC Delay + RESET Button
+  // EN RC Delay & IO0 Pull-up (No onboard RESET/BOOT switches; wired to J3)
   C.push(makeResH('R17', '10k', 'R0603', 'C25804', 810, 640, '3V3', 'ESP_EN'));
   C.push(makeCapV('C17', '1uF', 'C0603', 'C15849', 820, 700, 'ESP_EN', 'GND'));
-  C.push(makeTwoPinH('SW1', 'RESET', 'SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5', 'C318884', 810, 790, 'ESP_EN', 'GND', '1', '2', 'SW'));
 
-  // IO0 Pull-up + BOOT Button
   C.push(makeResH('R18', '10k', 'R0603', 'C25804', 960, 640, '3V3', 'ESP_IO0'));
-  C.push(makeTwoPinH('SW2', 'BOOT', 'SW-SMD_4P-L5.1-W5.1-P3.70-LS6.5-TL_H1.5', 'C318884', 960, 790, 'ESP_IO0', 'GND', '1', '2', 'SW'));
 
   // J3 6-pin UART Programming Header
   C.push(makeIC({
@@ -456,27 +456,27 @@ function buildCircuit() {
     ],
   }));
 
-  // U7 TLP222A Wireless Doorbell Trigger + J6 Screw Terminal
+  // U7 PC817C Wireless Doorbell Trigger + J6 Screw Terminal
   C.push(makeResH('R23', '330R', 'R0603', 'C23138', 1480, 960, 'BELL_TRIG', 'OPTO_AN'));
   C.push(makeIC({
-    des: 'U7', val: 'TLP222A (PhotoMOS)', pkg: 'DIP-4_L6.5-W4.6-P2.54-LS7.6-BL', lcsc: 'C2152279',
+    des: 'U7', val: 'PC817C', pkg: 'DIP-4_L6.5-W4.6-P2.54-LS7.6-BL', lcsc: 'C3008368',
     x: 1640, y: 950, w: 140, h: 80,
     left: [
-      { num: '1', name: 'A', net: 'OPTO_AN' },
-      { num: '2', name: 'C', net: 'GND' },
+      { num: '1', name: 'AN', net: 'OPTO_AN' },
+      { num: '2', name: 'CAT', net: 'GND' },
     ],
     right: [
-      { num: '3', name: 'D1', net: 'BELL_OUT1' },
-      { num: '4', name: 'D2', net: 'BELL_OUT2' },
+      { num: '4', name: 'COL(+)', net: 'BELL_OUT_P' },
+      { num: '3', name: 'EM(-)', net: 'BELL_OUT_N' },
     ],
   }));
 
   C.push(makeIC({
-    des: 'J6', val: 'KF301-5.0-2P (ZIL VERİCİ)', pkg: 'CONN-TH_2P-P5.00_KF301-5.0-2P', lcsc: 'C474881',
+    des: 'J6', val: 'KF301-5.0-2P (ZIL VERICI)', pkg: 'CONN-TH_2P-P5.00_KF301-5.0-2P', lcsc: 'C474881',
     kind: 'CONN', x: 1900, y: 950, w: 170, h: 70,
     left: [
-      { num: '1', name: 'ZIL1', net: 'BELL_OUT1' },
-      { num: '2', name: 'ZIL2', net: 'BELL_OUT2' },
+      { num: '1', name: 'ZIL+', net: 'BELL_OUT_P' },
+      { num: '2', name: 'ZIL-', net: 'BELL_OUT_N' },
     ],
   }));
 
@@ -697,8 +697,8 @@ function buildSVG(components) {
 
   // Title Block
   parts.push(`<rect x="1360" y="1290" width="800" height="110" fill="#ffffff" stroke="#1e293b" stroke-width="1.5"/>`);
-  parts.push(`<text x="1376" y="1320" font-size="16" font-weight="700" fill="#0f172a">ESP32-WROOM-32E + LD2450 + ILI9341 + 1S Li-Ion UPS + MAX17048 + TLP222A</text>`);
-  parts.push(`<text x="1376" y="1346" font-size="12" fill="#334155">Rev 2.0 | 5V Klemens Giris (USB-C Yok) | TX/RX Prog | Tek 18650 UPS | TPS61023 5V | AP2112K 3.3V | MAX17048 | TLP222A</text>`);
+  parts.push(`<text x="1376" y="1320" font-size="16" font-weight="700" fill="#0f172a">ESP32-WROOM-32E + LD2450 + ILI9341 + 1S Li-Ion UPS + INA219 + PC817C</text>`);
+  parts.push(`<text x="1376" y="1346" font-size="12" fill="#334155">Rev 3.0 (TR Stoklu SMD) | 5V Klemens | DW01-HT+FL8205 | MT3608+SS34 | INA219 | PC817C | TX/RX+EN/IO0 Prog</text>`);
   parts.push(`<text x="1376" y="1370" font-size="11" fill="#64748b">EasyEDA Standard Import: esp32_radar_bell_ups_easyeda.json | JLCEDA/EasyEDA Official Library Uyumlu</text>`);
 
   // Section frames
