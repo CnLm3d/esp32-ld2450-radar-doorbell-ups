@@ -17,5 +17,10 @@
 - **Pil Yüzdesi (`U5 MAX17048`):** I2C (`IO21/IO22`) üzerinden net `%` SoC ve düşük pil uyarısı (`ALRT# → IO33`).
 - **Kablosuz Kapı Zili Tetiği (`U7 TLP222A` + `J6 KF301-2P`):** Polaritesiz kuru kontak PhotoMOS çıkış. Zil verici düğme uçlarına paralel bağlanır; verici piliyle tam izolasyon sağlar.
 
+## 3D PCB Yerleşimi (`82 × 54 mm`)
+- **Etkileşimli 3D Görüntüleyici:** [`pcb_3d_viewer.html`](./pcb_3d_viewer.html)
+- **Boyut & Katman:** `82 × 54 × 1.6 mm`, 2 katmanlı FR4 (ENIG altın kaplama), 4× M3 montaj deliği.
+- **Mekanik & RF Yerleşim:** `ESP32-WROOM-32E` sağ kenar çıkıntısı altında `RF Keepout` alanı (bakır/ground boşaltma); `J4 (14-pin)` alt kenarda ILI9341 2.4" ekrana paralel; opsiyonel arka yüz 18650 pil yuvası uyumlu.
+
 ---
 *Kaynak / Atıf:* Bileşen paket ve pin referansları **JLCEDA/EasyEDA Official Library** (`https://lceda.cn/`, `https://easyeda.com`) standartlarıyla uyumludur.

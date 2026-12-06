@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+</head>
+<body class="bg-transparent text-[var(--foreground)] antialiased p-0 m-0">
+  <div class="py-1 space-y-1.5">
+    <!-- Top Compact Controls -->
+    <div class="flex flex-wrap items-center justify-between gap-2 pb-1.5 border-b border-[var(--card-border)] text-xs">
+      <div class="flex items-center gap-1">
+        <button data-view="iso" class="vbtn px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium">3D İzometrik</button>
+        <button data-view="top" class="vbtn px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Üst</button>
+        <button data-view="bot" class="vbtn px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Alt</button>
+        <button data-view="front" class="vbtn px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]">Ön Açı</button>
+      </div>
+      <div class="flex flex-wrap items-center gap-2.5">
+        <div class="flex items-center gap-1">
+          <span class="text-[var(--muted-foreground)]">Maske:</span>
+          <button data-mask="green" title="Yeşil" class="mbtn w-3.5 h-3.5 rounded-full bg-emerald-800 ring-2 ring-[var(--primary)]"></button>
+          <button data-mask="black" title="Mat Siyah" class="mbtn w-3.5 h-3.5 rounded-full bg-zinc-900 ring-1 ring-[var(--border)]"></button>
+          <button data-mask="blue" title="Mavi" class="mbtn w-3.5 h-3.5 rounded-full bg-blue-900 ring-1 ring-[var(--border)]"></button>
+        </div>
+        <label class="flex items-center gap-1 cursor-pointer select-none"><input id="chkTraces" type="checkbox" checked class="accent-[var(--primary)]" />Yollar</label>
+        <label class="flex items-center gap-1 cursor-pointer select-none"><input id="chkSilk" type="checkbox" checked class="accent-[var(--primary)]" />Etiket</label>
+        <label class="flex items-center gap-1 cursor-pointer select-none"><input id="chkBatt" type="checkbox" checked class="accent-[var(--primary)]" />18650 (Alt)</label>
+      </div>
+    </div>
+
+    <!-- 3D Viewport -->
+    <div class="relative w-full rounded-md overflow-hidden border border-[var(--card-border)]" style="height:356px;">
+      <canvas id="pcbCanvas" class="w-full h-full block cursor-grab active:cursor-grabbing"></canvas>
+      <div class="pointer-events-none absolute top-2 left-2 text-[11px] font-mono px-2 py-0.5 rounded bg-black/45 text-slate-200 backdrop-blur-sm">
+        82 × 54 × 1.6 mm • 2L FR4 ENIG
+      </div>
+      <div class="pointer-events-none absolute top-2 right-2 text-[11px] px-2 py-0.5 rounded bg-black/45 text-slate-300 backdrop-blur-sm">
+        Sürükle: Döndür • Tekerlek: Yaklaş
+      </div>
+    </div>
+
+    <!-- Bottom Live Inspector Bar -->
+    <div class="flex items-center justify-between gap-2 text-xs pt-0.5">
+      <div id="hoverInfo" class="font-mono truncate text-[var(--foreground)]">
+        Bileşen üstüne gel: Designator • Değer • LCSC
+      </div>
+      <div class="text-[11px] text-[var(--muted-foreground)] shrink-0">63 Bileşen • RF Keepout</div>
+    </div>
+  </div>
+
+  <script>
+    const canvas = document.getElementById('pcbCanvas');
+    const ctx = canvas.getContext('2d');
+    const hoverInfoEl = document.getElementById('hoverInfo');
+
+    const BW = 82, BH = 54, BT = 1.6; // mm
+
+    const MASKS = {
+      green: { top: '#14532d', bot: '#0f3f22', edge: '#9ca382', trace: '#22c55e', pad: '#eab308' },
+      black: { top: '#18181b', bot: '#111114', edge: '#a19874', trace: '#3f3f46', pad: '#facc15' },
+      blue:  { top: '#1e3a8a', bot: '#172554', edge: '#9ca382', trace: '#3b82f6', pad: '#eab308' },
+    };
+
+    const state = {
+      yaw: -0.58,
+      pitch: 0.72,
+      zoom: 6.2,
+      mask: 'green',
+      showTraces: true,
+      showSilk: true,
+      showBatt: true,
+      hoverDes: null,
+      t: 0,
+      screenBoxes: []
+    };
+
+    // Camera Presets
+    const VIEWS = {
+      iso:   { yaw: -0.58, pitch: 0.72, zoom: 6.2 },
+      top:   { yaw: 0.0,   pitch: 1.56, zoom: 6.8 },
+      bot:   { yaw: 0.0,   pitch: -1.56, zoom: 6.8 },
+      front: { yaw: 0.0,   pitch: 0.38, zoom: 6.6 },
+    };
+
+    document.querySelectorAll('.vbtn').forEach(btn => {
+      btn.onclick = () => {
+        const v = VIEWS[btn.dataset.view];
+        state.yaw = v.yaw; state.pitch = v.pitch; state.zoom = v.zoom;
+        document.querySelectorAll('.vbtn').forEach(b => {
+          b.className = b === btn
+            ? 'vbtn px-2 py-0.5 rounded bg-[var(--primary)] text-[var(--primary-foreground)] font-medium'
+            : 'vbtn px-2 py-0.5 rounded bg-[var(--secondary)] text-[var(--secondary-foreground)]';
+        });
+      };
+    });
+
+    document.querySelectorAll('.mbtn').forEach(btn => {
+      btn.onclick = () => {
+        state.mask = btn.dataset.mask;
+        document.querySelectorAll('.mbtn').forEach(b => {
+          b.classList.toggle('ring-2', b === btn);
+          b.classList.toggle('ring-[var(--primary)]', b === btn);
+          b.classList.toggle('ring-1', b !== btn);
+        });
+      };
+    });
+
+    document.getElementById('chkTraces').onchange = e => { state.showTraces = e.target.checked; };
+    document.getElementById('chkSilk').onchange = e => { state.showSilk = e.target.checked; };
+    document.getElementById('chkBatt').onchange = e => { state.showBatt = e.target.checked; };
+
+    let dragging = false, lx = 0, ly = 0;
+    canvas.addEventListener('pointerdown', e => { dragging = true; lx = e.clientX; ly = e.clientY; });
+    window.addEventListener('pointerup', () => { dragging = false; });
+    canvas.addEventListener('pointermove', e => {
+      if (dragging) {
+        state.yaw += (e.clientX - lx) * 0.01;
+        state.pitch = Math.max(-1.56, Math.min(1.56, state.pitch + (e.clientY - ly) * 0.01));
+        lx = e.clientX; ly = e.clientY;
+      } else {
+        const r = canvas.getBoundingClientRect();
+        const mx = e.clientX - r.left, my = e.clientY - r.top;
+        let found = null;
+        for (let i = state.screenBoxes.length - 1; i >= 0; i--) {
+          const b = state.screenBoxes[i];
+          if (mx >= b.x0 && mx <= b.x1 && my >= b.y0 && my <= b.y1) { found = b; break; }
+        }
+        state.hoverDes = found ? found.des : null;
+        hoverInfoEl.textContent = found
+          ? `${found.des} • ${found.val} • ${found.pkg} • ${found.lcsc}`
+          : 'Bileşen üstüne gel: Designator • Değer • LCSC';
+      }
+    });
+
+    canvas.addEventListener('wheel', e => {
+      e.preventDefault();
+      state.zoom = Math.max(3.4, Math.min(14, state.zoom * (e.deltaY < 0 ? 1.1 : 0.91)));
+    }, { passive: false });
+
+    // =========================================================================
+    // COMPONENT DEFINITIONS (Board coords: x in [0..82], y in [0..54], mm)
+    // =========================================================================
+    const COMPS = [
+      // ESP32-WROOM-32E (overhanging antenna on right edge, keepout zone)
+      { des:'U6', val:'ESP32-WROOM-32E-N4', pkg:'WIFI-SMD_ESP32-WROOM-32E', lcsc:'C701341', type:'esp32', x:47, y:18, w:25.5, h:18.0, z:0, dz:3.1 },
+      // USB-C left edge
+      { des:'J1', val:'TYPE-C-31-M-12', pkg:'USB-C_SMD-16P', lcsc:'C165948', type:'usbc', x:0.2, y:23, w:7.3, h:9.0, z:0, dz:3.2 },
+      // TP4056 + LEDs
+      { des:'U2', val:'TP4056', pkg:'ESOP-8', lcsc:'C725790', type:'ic', x:11, y:23, w:4.9, h:3.9, z:0, dz:1.6 },
+      { des:'D1', val:'LED-RED (CHG)', pkg:'0603', lcsc:'C2286', type:'ledR', x:12, y:18.5, w:1.6, h:0.8, z:0, dz:0.8 },
+      { des:'D2', val:'LED-GRN (FULL)', pkg:'0603', lcsc:'C72043', type:'ledG', x:15, y:18.5, w:1.6, h:0.8, z:0, dz:0.8 },
+      // PH2.0 Battery + Protection DW01A/FS8205A + MAX17048
+      { des:'J2', val:'PH2.0-2P (18650)', pkg:'PH2.0-SMD', lcsc:'C295747', type:'jst', x:2.5, y:36, w:6.0, h:7.5, z:0, dz:4.5 },
+      { des:'U1', val:'DW01A', pkg:'SOT-23-6', lcsc:'C351410', type:'ic', x:11, y:38, w:2.9, h:1.6, z:0, dz:1.1 },
+      { des:'Q1', val:'FS8205A', pkg:'SOT-23-6', lcsc:'C2830320', type:'ic', x:16, y:38, w:2.9, h:1.6, z:0, dz:1.1 },
+      { des:'U5', val:'MAX17048G+T10', pkg:'TDFN-8', lcsc:'C2682616', type:'ic', x:22, y:37, w:2.0, h:2.0, z:0, dz:0.8 },
+      // UPS Power-Path (B5819W + AO3401A + 22uF)
+      { des:'D3', val:'B5819W', pkg:'SOD-123', lcsc:'C8598', type:'diode', x:11, y:30, w:2.7, h:1.6, z:0, dz:1.1 },
+      { des:'Q2', val:'AO3401A', pkg:'SOT-23', lcsc:'C15127', type:'sot23', x:16, y:30, w:2.9, h:1.3, z:0, dz:1.1 },
+      // 3.3V LDO + TPS61023 5V Boost + 2.2uH Inductor
+      { des:'U3', val:'AP2112K-3.3TRG1', pkg:'SOT-25-5', lcsc:'C51118', type:'ic', x:22, y:24, w:2.9, h:1.6, z:0, dz:1.1 },
+      { des:'U4', val:'TPS61023DRLR', pkg:'SOT-563', lcsc:'C919459', type:'ic', x:22, y:14, w:1.6, h:1.2, z:0, dz:0.8 },
+      { des:'L1', val:'2.2uH MWSA0402S', pkg:'IND-4.4x4.2', lcsc:'C408335', type:'ind', x:26, y:12.5, w:4.4, h:4.2, z:0, dz:2.0 },
+      // Tactile Switches (RESET / BOOT)
+      { des:'SW1', val:'RESET', pkg:'SW-5.1x5.1', lcsc:'C318884', type:'sw', x:34, y:21, w:5.1, h:5.1, z:0, dz:1.5 },
+      { des:'SW2', val:'BOOT', pkg:'SW-5.1x5.1', lcsc:'C318884', type:'sw', x:34, y:29, w:5.1, h:5.1, z:0, dz:1.5 },
+      // Headers: J3 (6P PROG), J5 (LD2450 4P), J4 (ILI9341 14P), J7 (REED 2P)
+      { des:'J3', val:'HDR-1x6P (PROG)', pkg:'HDR-1x6-2.54', lcsc:'C124379', type:'hdr', pins:6, horiz:true, x:18, y:2.5, w:15.4, h:2.6, z:0, dz:8.5 },
+      { des:'J5', val:'HLK-LD2450 (4P)', pkg:'HDR-1x4-2.54', lcsc:'C124377', type:'hdr', pins:4, horiz:true, x:40, y:2.5, w:10.4, h:2.6, z:0, dz:8.5 },
+      { des:'J4', val:'ILI9341 2.4" + TOUCH (14P)', pkg:'HDR-1x14-2.54', lcsc:'C124387', type:'hdr', pins:14, horiz:true, x:23, y:48.8, w:35.6, h:2.6, z:0, dz:8.5 },
+      { des:'Q3', val:'AO3401A (BL SW)', pkg:'SOT-23', lcsc:'C15127', type:'sot23', x:41, y:43, w:2.9, h:1.3, z:0, dz:1.1 },
+      { des:'J7', val:'KAPI KONTAK (REED)', pkg:'HDR-1x2-2.54', lcsc:'C124375', type:'hdr', pins:2, horiz:false, x:76, y:41, w:2.6, h:5.2, z:0, dz:8.5 },
+      // Doorbell PhotoMOS + KF301 Screw Terminal
+      { des:'U7', val:'TLP222A (PhotoMOS)', pkg:'DIP-4', lcsc:'C2152279', type:'dip4', x:63, y:40, w:6.5, h:4.6, z:0, dz:3.4 },
+      { des:'J6', val:'KF301-5.0-2P (ZİL)', pkg:'KF301-2P', lcsc:'C474881', type:'term', x:73.5, y:3.5, w:7.6, h:10.0, z:0, dz:10.0 },
+    ];
+
+    // SMD Passive clusters (Caps + Resistors)
+    const PASSIVES = [
+      ['C1','10uF','C0805','C15850','cap', 9,20, 2.0,1.25],
+      ['C3','10uF','C0805','C15850','cap', 17.5,24, 2.0,1.25],
+      ['C4','10uF','C0805','C15850','cap', 17.5,26, 2.0,1.25],
+      ['C5','22uF','C0805','C45783','cap', 20,30, 2.0,1.25],
+      ['C6','22uF','C0805','C45783','cap', 20,32.5, 2.0,1.25],
+      ['C8','10uF','C0805','C15850','cap', 26,24, 2.0,1.25],
+      ['C9','10uF','C0805','C15850','cap', 29,24, 2.0,1.25],
+      ['C11','10uF','C0805','C15850','cap', 18,14, 2.0,1.25],
+      ['C12','22uF','C0805','C45783','cap', 32,12, 2.0,1.25],
+      ['C13','22uF','C0805','C45783','cap', 32,14.5, 2.0,1.25],
+      ['C15','10uF','C0805','C15850','cap', 43,23, 2.0,1.25],
+      ['C16','100nF','C0603','C14663','cap', 43,25, 1.6,0.8],
+      ['C14','100nF','C0603','C14663','cap', 25,38, 1.6,0.8],
+      ['C2','100nF','C0603','C14663','cap', 11,35.5, 1.6,0.8],
+      ['C17','1uF','C0603','C15849','cap', 40.5,22, 1.6,0.8],
+      ['R1','5.1k','R0603','C23186','res', 9,27, 1.6,0.8],
+      ['R2','5.1k','R0603','C23186','res', 9,28.5, 1.6,0.8],
+      ['R5','2k','R0603','C22975','res', 11,28, 1.6,0.8],
+      ['R6','1k','R0603','C21190','res', 12,16.5, 1.6,0.8],
+      ['R7','1k','R0603','C21190','res', 15,16.5, 1.6,0.8],
+      ['R9','100k','R0603','C25803','res', 11,12, 1.6,0.8],
+      ['R10','100k','R0603','C25803','res', 13.5,12, 1.6,0.8],
+      ['R12','750k','R0603','C23240','res', 27,18, 1.6,0.8],
+      ['R13','100k','R0603','C25803','res', 29.5,18, 1.6,0.8],
+      ['R15','4.7k','R0603','C23162','res', 28,37, 1.6,0.8],
+      ['R16','4.7k','R0603','C23162','res', 28,39, 1.6,0.8],
+      ['R17','10k','R0603','C25804','res', 40.5,24, 1.6,0.8],
+      ['R18','10k','R0603','C25804','res', 40.5,29, 1.6,0.8],
+      ['R19','10k','R0603','C25804','res', 36,44, 1.6,0.8],
+      ['R20','10k','R0603','C25804','res', 38,44, 1.6,0.8],
+      ['R23','330R','R0603','C23138','res', 59,41.5, 1.6,0.8],
+    ];
+    for (const p of PASSIVES) {
+      COMPS.push({ des:p[0], val:p[1], pkg:p[2], lcsc:p[3], type:p[4], x:p[5], y:p[6], w:p[7], h:p[8], z:0, dz:p[2].includes('0805')?1.0:0.6 });
+    }
+
+    // Representative Copper Traces (mm)
+    const TRACES = [
+      [[4,27],[12,27],[12,30]], [[4,28],[12,28],[12,25]], [[14,31],[17,31],[20,31]],
+      [[17,31],[23,25],[48,25]], [[23,15],[27,15],[33,13],[44,13],[44,5]],
+      [[47,20],[36,22],[25,49]], [[47,22],[39,28],[32,49]], [[47,24],[42,35],[42,49]],
+      [[47,26],[45,40],[45,49]], [[47,28],[48,49]], [[47,30],[51,49]],
+      [[50,18],[44,10],[44,4]], [[52,18],[47,10],[47,4]], [[22,5],[48,20]],
+      [[55,36],[60,41],[65,41]], [[68,41],[75,41],[75,12]], [[68,43],[77,43],[77,12]],
+      [[5,39],[12,39],[17,39],[23,38]], [[23,37],[35,37],[47,32]],
+    ];
+
+    // =========================================================================
+    // 3D MATH & PAINTER'S PIPELINE
+    // =========================================================================
+    function project(wx, wy, wz, cw, ch) {
+      // Center board around (0, 0, 0)
+      const cx = wx - BW / 2;
+      const cy = wy - BH / 2;
+      const cz = wz;
+
+      const cyaw = Math.cos(state.yaw), syaw = Math.sin(state.yaw);
+      const cp = Math.cos(state.pitch), sp = Math.sin(state.pitch);
+
+      // Rotate YAW around Z (board normal) -> then PITCH around X
+      const x1 = cx * cyaw - cy * syaw;
+      const y1 = cx * syaw + cy * cyaw;
+      const z1 = cz;
+
+      const y2 = y1 * cp - z1 * sp;
+      const z2 = y1 * sp + z1 * cp; // screen depth (+ towards viewer when pitched)
+
+      // Camera distance perspective
+      const dist = 220;
+      const p = dist / (dist - y2);
+      const sx = cw / 2 + x1 * state.zoom * p;
+      const sy = ch / 2 - z2 * state.zoom * p;
+      return { x: sx, y: sy, depth: y2, x3: x1, y3: y2, z3: z2 };
+    }
+
+    function shadeHex(hex, factor) {
+      const n = parseInt(hex.slice(1), 16);
+      const r = Math.min(255, Math.max(0, Math.round(((n >> 16) & 255) * factor)));
+      const g = Math.min(255, Math.max(0, Math.round(((n >> 8) & 255) * factor)));
+      const b = Math.min(255, Math.max(0, Math.round((n & 255) * factor)));
+      return `rgb(${r},${g},${b})`;
+    }
+
+    const LIGHT = [0.35, -0.45, 0.82];
+    const lLen = Math.hypot(...LIGHT);
+    LIGHT[0] /= lLen; LIGHT[1] /= lLen; LIGHT[2] /= lLen;
+
+    function addBox(faces, x, y, z, w, h, dz, colors, meta = null) {
+      // 8 corners
+      const pts = [
+        [x, y, z], [x+w, y, z], [x+w, y+h, z], [x, y+h, z],
+        [x, y, z+dz], [x+w, y, z+dz], [x+w, y+h, z+dz], [x, y+h, z+dz]
+      ];
+      // 6 faces: [idx0, idx1, idx2, idx3, normal, baseColor]
+      const defs = [
+        [4,5,6,7, [0,0,1],  colors.top || colors.side],
+        [3,2,1,0, [0,0,-1], colors.bot || colors.side],
+        [0,1,5,4, [0,-1,0], colors.side],
+        [1,2,6,5, [1,0,0],  colors.side],
+        [2,3,7,6, [0,1,0],  colors.side],
+        [3,0,4,7, [-1,0,0], colors.side],
+      ];
+      for (const d of defs) {
+        const quad = [pts[d[0]], pts[d[1]], pts[d[2]], pts[d[3]]];
+        faces.push({ quad, normal: d[4], color: d[5], meta });
+      }
+    }
+
+    function addCylinderX(faces, x, cy, cz, len, radius, segs, color, capColor, meta = null) {
+      for (let i = 0; i < segs; i++) {
+        const a0 = (i / segs) * Math.PI * 2;
+        const a1 = ((i + 1) / segs) * Math.PI * 2;
+        const y0 = cy + Math.cos(a0) * radius, z0 = cz + Math.sin(a0) * radius;
+        const y1 = cy + Math.cos(a1) * radius, z1 = cz + Math.sin(a1) * radius;
+        const ny = Math.cos((a0 + a1) / 2), nz = Math.sin((a0 + a1) / 2);
+        faces.push({
+          quad: [[x, y0, z0], [x + len, y0, z0], [x + len, y1, z1], [x, y1, z1]],
+          normal: [0, ny, nz],
+          color,
+          meta
+        });
+      }
+      // End caps
+      const capL = [], capR = [];
+      for (let i = 0; i < segs; i++) {
+        const a = (i / segs) * Math.PI * 2;
+        capL.push([x, cy + Math.cos(a) * radius, cz + Math.sin(a) * radius]);
+        capR.unshift([x + len, cy + Math.cos(a) * radius, cz + Math.sin(a) * radius]);
+      }
+      faces.push({ quad: capL, normal: [-1,0,0], color: capColor, meta });
+      faces.push({ quad: capR, normal: [1,0,0], color: capColor, meta });
+    }
+
+    function render() {
+      const dpr = window.devicePixelRatio || 1;
+      const cw = canvas.clientWidth, ch = canvas.clientHeight;
+      if (canvas.width !== Math.round(cw * dpr) || canvas.height !== Math.round(ch * dpr)) {
+        canvas.width = Math.round(cw * dpr);
+        canvas.height = Math.round(ch * dpr);
+      }
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+      // Studio radial backdrop
+      const grad = ctx.createRadialGradient(cw/2, ch/2, 20, cw/2, ch/2, cw * 0.72);
+      grad.addColorStop(0, '#1e293b');
+      grad.addColorStop(1, '#090d16');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, cw, ch);
+
+      const m = MASKS[state.mask];
+      const topVisible = Math.sin(state.pitch) >= 0;
+      const faces = [];
+
+      // 1. Main PCB FR4 slab
+      addBox(faces, 0, 0, -BT, BW, BH, BT, { top: m.top, bot: m.bot, side: m.edge });
+
+      // 2. Top Components (always added, painter sorted)
+      for (const c of COMPS) {
+        const isHover = state.hoverDes === c.des;
+        const hi = isHover ? '#f59e0b' : null;
+        const meta = { des: c.des, val: c.val, pkg: c.pkg, lcsc: c.lcsc };
+
+        if (c.type === 'esp32') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, 0.8, { top: hi || '#1e293b', side: '#0f172a' }, meta);
+          addBox(faces, c.x + 1.2, c.y + 1.1, 0.8, 15.8, 15.8, 2.3, { top: hi || '#cbd5e1', side: '#94a3b8' }, meta);
+        } else if (c.type === 'usbc') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#94a3b8', side: '#64748b' }, meta);
+        } else if (c.type === 'jst') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#f1f5f9', side: '#cbd5e1' }, meta);
+        } else if (c.type === 'ind') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#475569', side: '#334155' }, meta);
+        } else if (c.type === 'sw') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, 0.8, { top: hi || '#cbd5e1', side: '#94a3b8' }, meta);
+          addBox(faces, c.x + 1.3, c.y + 1.3, 0.8, c.w - 2.6, c.h - 2.6, 0.7, { top: '#18181b', side: '#09090b' }, meta);
+        } else if (c.type === 'hdr') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, 2.5, { top: hi || '#18181b', side: '#09090b' }, meta);
+          for (let i = 0; i < c.pins; i++) {
+            const px = c.horiz ? c.x + 1.0 + i * 2.54 : c.x + 1.0;
+            const py = c.horiz ? c.y + 1.0 : c.y + 1.0 + i * 2.54;
+            addBox(faces, px, py, 2.5, 0.64, 0.64, 6.0, { top: '#facc15', side: '#eab308' }, meta);
+          }
+        } else if (c.type === 'term') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#15803d', side: '#166534' }, meta);
+          addBox(faces, c.x + 2.3, c.y + 1.8, c.dz, 2.6, 2.6, 0.3, { top: '#cbd5e1', side: '#94a3b8' }, meta);
+          addBox(faces, c.x + 2.3, c.y + 5.8, c.dz, 2.6, 2.6, 0.3, { top: '#cbd5e1', side: '#94a3b8' }, meta);
+        } else if (c.type === 'ledR' || c.type === 'ledG') {
+          const glow = c.type === 'ledR' ? '#ef4444' : '#22c55e';
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || glow, side: '#e2e8f0' }, meta);
+        } else if (c.type === 'cap') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#c29b61', side: '#a8824c' }, meta);
+        } else if (c.type === 'res') {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#27272a', side: '#d4d4d8' }, meta);
+        } else {
+          addBox(faces, c.x, c.y, 0, c.w, c.h, c.dz, { top: hi || '#18181b', side: '#27272a' }, meta);
+        }
+      }
+
+      // 3. Optional Bottom 18650 Battery Holder + Li-Ion Cell
+      if (state.showBatt) {
+        const bMeta = { des: 'BT1', val: '18650 Li-Ion 3.7V 3500mAh', pkg: 'BS-18650-1 (Alt Yüz)', lcsc: 'C295747' };
+        addBox(faces, 3.5, 16.5, -BT - 5.5, 75, 21, 5.5, { top: '#18181b', bot: '#09090b', side: '#27272a' }, bMeta);
+        addCylinderX(faces, 8.5, 27, -BT - 10.5, 65, 9.0, 14, '#7c3aed', '#cbd5e1', bMeta);
+      }
+
+      // Project & depth sort all faces (painter's algorithm)
+      const projected = faces.map(f => {
+        const pPts = f.quad.map(q => project(q[0], q[1], q[2], cw, ch));
+        const avgDepth = pPts.reduce((s, p) => s + p.depth, 0) / pPts.length;
+        // Back-face culling in screen space (2D signed area)
+        const area = (pPts[1].x - pPts[0].x) * (pPts[2].y - pPts[0].y) - (pPts[1].y - pPts[0].y) * (pPts[2].x - pPts[0].x);
+        return { pPts, avgDepth, area, normal: f.normal, color: f.color, meta: f.meta };
+      });
+
+      projected.sort((a, b) => a.avgDepth - b.avgDepth);
+
+      // Track bounding boxes of hovered/interactive components
+      const compBoxes = new Map();
+
+      // Draw PCB base first? No, painter's sort handles top vs bottom automatically!
+      for (const f of projected) {
+        // Skip backfaces except when viewing semi-flat
+        if (f.area > 0) continue;
+
+        // Directional diffuse + ambient lighting
+        const ndl = Math.max(0, f.normal[0]*LIGHT[0] + f.normal[1]*LIGHT[1] + f.normal[2]*LIGHT[2]);
+        const shade = 0.55 + 0.50 * ndl;
+
+        ctx.beginPath();
+        ctx.moveTo(f.pPts[0].x, f.pPts[0].y);
+        for (let i = 1; i < f.pPts.length; i++) ctx.lineTo(f.pPts[i].x, f.pPts[i].y);
+        ctx.closePath();
+        ctx.fillStyle = shadeHex(f.color, shade);
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(0,0,0,0.22)';
+        ctx.lineWidth = 0.5;
+        ctx.stroke();
+
+        if (f.meta) {
+          let box = compBoxes.get(f.meta.des);
+          if (!box) {
+            box = { ...f.meta, x0: 1e9, y0: 1e9, x1: -1e9, y1: -1e9 };
+            compBoxes.set(f.meta.des, box);
+          }
+          for (const p of f.pPts) {
+            if (p.x < box.x0) box.x0 = p.x;
+            if (p.y < box.y0) box.y0 = p.y;
+            if (p.x > box.x1) box.x1 = p.x;
+            if (p.y > box.y1) box.y1 = p.y;
+          }
+        }
+      }
+      state.screenBoxes = Array.from(compBoxes.values());
+
+      // Top Surface Markings (Mounting holes, RF Keepout, Traces, Silkscreen, ESP32 Antenna)
+      if (topVisible) {
+        const zTop = 0.05;
+
+        // Copper traces
+        if (state.showTraces) {
+          ctx.strokeStyle = m.trace;
+          ctx.lineWidth = Math.max(1, state.zoom * 0.25);
+          ctx.lineCap = 'round';
+          ctx.lineJoin = 'round';
+          for (const tr of TRACES) {
+            ctx.beginPath();
+            tr.forEach((pt, idx) => {
+              const p = project(pt[0], pt[1], zTop, cw, ch);
+              if (idx === 0) ctx.moveTo(p.x, p.y);
+              else ctx.lineTo(p.x, p.y);
+            });
+            ctx.stroke();
+          }
+        }
+
+        // 4x M3 Mounting Holes
+        const holes = [[4,4],[78,4],[4,50],[78,50]];
+        for (const h of holes) {
+          const p = project(h[0], h[1], zTop, cw, ch);
+          const rOut = 2.6 * state.zoom * 0.65;
+          const rIn = 1.5 * state.zoom * 0.65;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rOut, 0, Math.PI * 2);
+          ctx.fillStyle = m.pad;
+          ctx.fill();
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, rIn, 0, Math.PI * 2);
+          ctx.fillStyle = '#0f172a';
+          ctx.fill();
+        }
+
+        // RF Antenna Keepout Zone on right under ESP32 antenna
+        const kPts = [
+          project(65, 17, zTop, cw, ch), project(81, 17, zTop, cw, ch),
+          project(81, 37, zTop, cw, ch), project(65, 37, zTop, cw, ch)
+        ];
+        ctx.save();
+        ctx.strokeStyle = 'rgba(250,204,21,0.55)';
+        ctx.setLineDash([3, 3]);
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(kPts[0].x, kPts[0].y);
+        kPts.slice(1).forEach(p => ctx.lineTo(p.x, p.y));
+        ctx.closePath();
+        ctx.stroke();
+        ctx.restore();
+
+        // Meandering gold PCB antenna on ESP32 right overhang
+        const antPts = [[66,22],[70,22],[70,24],[66,24],[66,26],[70,26],[70,28],[66,28],[66,30],[70,30]];
+        ctx.beginPath();
+        antPts.forEach((pt, idx) => {
+          const p = project(pt[0], pt[1], 0.85, cw, ch);
+          if (idx === 0) ctx.moveTo(p.x, p.y);
+          else ctx.lineTo(p.x, p.y);
+        });
+        ctx.strokeStyle = '#facc15';
+        ctx.lineWidth = Math.max(1, state.zoom * 0.25);
+        ctx.stroke();
+
+        // ESP32 shield text + L1 2R2 text + Silkscreen labels
+        if (state.showSilk && state.zoom > 4.2) {
+          ctx.fillStyle = 'rgba(255,255,255,0.88)';
+          ctx.font = `bold ${Math.max(8, Math.round(state.zoom * 1.35))}px monospace`;
+          ctx.textAlign = 'center';
+          for (const c of COMPS) {
+            if (c.type === 'cap' || c.type === 'res') continue;
+            const p = project(c.x + c.w / 2, c.y + c.h / 2, c.dz + 0.2, cw, ch);
+            ctx.fillText(c.des, p.x, p.y + 3);
+          }
+          const espLbl = project(56, 27, 3.2, cw, ch);
+          ctx.fillStyle = '#334155';
+          ctx.font = `bold ${Math.max(7, Math.round(state.zoom * 1.1))}px monospace`;
+          ctx.fillText('ESP32-WROOM', espLbl.x, espLbl.y);
+
+          const indLbl = project(28.2, 14.6, 2.2, cw, ch);
+          ctx.fillStyle = '#e2e8f0';
+          ctx.fillText('2R2', indLbl.x, indLbl.y + 2);
+        }
+      }
+    }
+
+    function loop() {
+      state.t++;
+      render();
+      requestAnimationFrame(loop);
+    }
+    loop();
+  </script>
+</body>
+</html>
